@@ -9,6 +9,10 @@
   </parent>
   <artifactId>dbt-module</artifactId>
   <name>DBT: Application Module</name>
+  <properties>
+    <podcast.projectBase>${basedir}/src/main/podcast</podcast.projectBase>
+    <podcast.targetBase>${project.build.directory}/podcast</podcast.targetBase>
+  </properties>
   <build>
     <plugins>
       <plugin>
@@ -198,6 +202,31 @@
               <arguments>run build</arguments>
             </configuration>
           </execution>
+          <execution>
+            <id>podcast-deps</id>
+            <goals>
+              <goal>npm</goal>
+            </goals>
+            <phase>process-resources</phase>
+            <configuration>
+              <workingDirectory>${podcast.projectBase}</workingDirectory>
+              <arguments>ci</arguments>
+              <environmentVariables>
+                <NPM_CONFIG_CACHE>${project.build.directory}/npm-cache</NPM_CONFIG_CACHE>
+              </environmentVariables>
+            </configuration>
+          </execution>
+          <execution>
+            <id>podcast-build</id>
+            <goals>
+              <goal>npm</goal>
+            </goals>
+            <phase>process-resources</phase>
+            <configuration>
+              <workingDirectory>${podcast.projectBase}</workingDirectory>
+              <arguments>run build -- --outDir=${podcast.targetBase}/dist --emptyOutDir</arguments>
+            </configuration>
+          </execution>
         </executions>
       </plugin>
       <plugin>
@@ -256,6 +285,22 @@
                     <include>tsconfig.json</include>
                     <include>webpack.config.js</include>
                   </includes>
+                </resource>
+              </resources>
+            </configuration>
+          </execution>
+          <execution>
+            <id>podcast-web-resources</id>
+            <goals>
+              <goal>copy-resources</goal>
+            </goals>
+            <phase>process-resources</phase>
+            <configuration>
+              <outputDirectory>${template.targetdir}/dbt/assets/podcast</outputDirectory>
+              <resources>
+                <resource>
+                  <filtering>false</filtering>
+                  <directory>${podcast.targetBase}/dist</directory>
                 </resource>
               </resources>
             </configuration>
