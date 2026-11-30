@@ -3,45 +3,186 @@
   <section xml:lang="de" title="Datenschutzerklärung">
     <h2>Datenschutzerklärung</h2>
     <p>
-      Die nachfolgende Datenschutzerklärung gilt für die Nutzung unseres Online-Angebots [www.db-thueringen.de] (nachfolgend „Website“).
+      Diese Datenschutzerklärung gilt für die Digitale Bibliothek Thüringen (DBT) unter <strong>www.db-thueringen.de</strong>. Es gelten die
+      <a href="https://www.uni-jena.de/20095/datenschutz">Datenschutzbestimmungen der Friedrich-Schiller-Universität Jena</a>, zusätzlich gilt:
+    </p>
+
+    <h3>I. Verantwortlicher und Betrieb</h3>
+    <p>Verantwortlicher im Sinne von Art. 4 Nr. 7 DSGVO ist die</p>
+    <address>
+      <em>
+        Friedrich-Schiller-Universität Jena
+        <br />
+        vertreten durch den Präsidenten
+        <br />
+        Fürstengraben 1
+        <br />
+        07743 Jena
+      </em>
+    </address>
+    <p>
+      Die DBT wird von der Thüringer Universitäts- und Landesbibliothek Jena (ThULB), einer zentralen Einrichtung der Friedrich-Schiller-Universität Jena,
+      als gemeinsame Publikationsplattform für die beteiligten Hochschulen des Freistaats Thüringen betrieben. Ansprechpartner für Fragen zur DBT ist das
+      Team E-Publizieren der ThULB (<a href="mailto:thulb_epublizieren@uni-jena.de">thulb_epublizieren@uni-jena.de</a>), für technische Fragen
+      <a href="mailto:dbtadmin@uni-jena.de">dbtadmin@uni-jena.de</a>.
     </p>
     <p>
-      Wir messen dem Datenschutz große Bedeutung bei. Die Erhebung und Verarbeitung Ihrer personenbezogenen Daten geschieht unter Beachtung der geltenden
-      datenschutzrechtlichen Vorschriften, insbesondere der Datenschutzgrundverordnung (DSGVO).
+      Die behördliche Datenschutzbeauftragte bzw. den behördlichen Datenschutzbeauftragten der Friedrich-Schiller-Universität Jena erreichen Sie unter
+      <a href="mailto:datenschutz@uni-jena.de">datenschutz@uni-jena.de</a>.
     </p>
-    <h3>1 Verantwortlicher</h3>
-    <p>Verantwortlicher für die Erhebung, Verarbeitung und Nutzung Ihrer personenbezogenen Daten im Sinne von Art. 4 Nr. 7 DSGVO ist [Michael Lörzer,
-      Bibliotheksplatz 2, 07743 Jena]. Sofern Sie der Erhebung, Verarbeitung oder Nutzung Ihrer Daten durch uns nach Maßgabe dieser Datenschutzbestimmungen
-      insgesamt oder für einzelne Maßnahmen widersprechen wollen, können Sie Ihren Widerspruch an den Verantwortlichen richten.
-    </p>
-    <h3>2 Abruf von Webseiten</h3>
-    <p>Beim Zugriff auf diese Webseiten übermittelt der Browser des Besuchers automatisch Daten über die gewünschte Ressouce, die IP-Adresse, an die die Daten
-      übermittelt werden sollen, gegebenenfalls auch spezifische Daten aus vorherigen Anfragen (Cookies, Referer, Formulare, etc.). Ein Teil dieser Daten wird
-      automatisch geloggt, um den technischen Betrieb sicherstellen zu können. Diese Daten werden automatisch nach sieben Tagen gelöscht.
-    </p>
-    <h3>3 Cookies</h3>
-    <p>Nicht-angemeldete Nutzer erhalten sogenannte Session-Cookies seitens des Webservers. Mit dem Aufruf der Webseite wird ein Session-Cookie gesetzt, der
-      dazu dient, den Nutzer bis zur Abmeldung wieder zu erkennen. Eine Speicherung des Cookies auf Serverseite erfolgt nicht. Für angemeldete Nutzer können
-      weitere Cookies gesetzt werden, um verschiedene Workflows technisch umzusetzen. Eine Speicherung dieser Cookies auf Serverseite erfolgt nicht. Nur für
-      administrative Aufgaben ist eine Anmeldung notwendig, die allgemeine Nutzung erfolgt generell ohne Anmeldung.
-    </p>
-    <h3>4 Externe Inhalte</h3>
-    <p>Grundsätzlich werden alle Inhalte direkt vom Server ausgeliefert. Eine Einbettung externer Inhalte erfolgt automatisch dann, wenn die Inhalte technisch
-      nicht lokal bereit gestellt werden können. Dies betrifft generell die browserabhängige Bereitstellung von Javascript/CSS/Font-Daten für eine einheitliche
-      Darstellung der Webinhalte. Typischerweise werden diese Daten vom Browser gecached und nur einmal direkt geladen. Fallweise können auch Videos einbettet
-      sein, um auf die nur extern vorhandenen Streamingressoucen zugreifen zu können. In all diesen Fällen sendet der Browser des Besuchers selbst entsprechende
-      Daten an den jeweiligen externen Server.
-    </p>
-    <h3>5 Interaktive Inhalte</h3>
-    <p>Auf der Webseite können interaktive Inhalte angeboten werden. Diese werden – soweit technisch möglich – als Javascript im Browser des Nutzers ausgeführt.
-      Werden bestimmte Inhalte dynamisch auf der Serverseite ermittelt, so wird grundsätzlich kein weiteres Log über diese Aktionen geführt. Beim Auftreten von
-      Verarbeitungsfehlern können zur Fehlersuche beliebig detaillierte Logs geführt werden. Diese werden automatisch nach sieben Tagen gelöscht.
-    </p>
-    <h3>6 Analysedienste</h3>
+
+    <h3>II. Allgemeines zur Datenverarbeitung</h3>
     <p>
-      Diese Website verwendet den Open Access Statistik-Service der Verbundzentrale des GBV, dabei handelt es sich um einen sogenannten Webanalysedienst.
-      Weiter Informationen über den Open Access Statistik-Service finden Sie auf folgender Webseite:
-      <a href="https://dini.de/projekte/oa-statistik/">https://dini.de/projekte/oa-statistik/</a>.
+      Zweck der DBT ist die elektronische Veröffentlichung, der weltweite freie Nachweis und die dauerhafte Archivierung von Publikationen und Medien aus
+      Forschung und Lehre der beteiligten Thüringer Hochschulen sowie die Bereitstellung elektronischer Semesterapparate. Dies geschieht zur Wahrnehmung der
+      den Hochschulen und der Landesbibliothek übertragenen Aufgaben gemäß Art. 6 Abs. 1 lit. e DSGVO i. V. m. §§ 5 Abs. 10, 11 Abs. 1, 44 Abs. 1
+      Thüringer Hochschulgesetz (ThürHG) sowie §§ 3 und 4 Thüringer Bibliotheksgesetz (ThürBibG).
+      <br />
+      Soweit die Verarbeitung zur Erfüllung eines Veröffentlichungsvertrags erforderlich ist, ist Art. 6 Abs. 1 lit. b DSGVO Rechtsgrundlage. Soweit wir für
+      Verarbeitungsvorgänge eine Einwilligung einholen, dient Art. 6 Abs. 1 lit. a DSGVO als Rechtsgrundlage.
     </p>
+
+    <h3>III. Aufruf der Website und Logfiles</h3>
+    <p>Beim Aufruf der DBT übermittelt Ihr Browser automatisch Daten an unseren Server. Dabei werden folgende Daten in Logfiles gespeichert:</p>
+    <ul>
+      <li>IP-Adresse des aufrufenden Rechners</li>
+      <li>Datum und Uhrzeit des Zugriffs</li>
+      <li>aufgerufene Seite bzw. Datei, HTTP-Statuscode und übertragene Datenmenge</li>
+      <li>Referrer (zuvor besuchte Seite) und Browserkennung (User-Agent)</li>
+      <li>bei angemeldeten Personen die Benutzerkennung</li>
+    </ul>
+    <p>
+      Die Verarbeitung dient der Auslieferung der Inhalte, der Gewährleistung von Betrieb und Sicherheit der DBT, der Fehleranalyse sowie der Erstellung von
+      Zugriffsstatistiken (siehe IV.). Die Logfiles werden derzeit ohne festgelegte Löschfrist aufbewahrt.
+    </p>
+
+    <h3>IV. Zugriffsstatistiken</h3>
+    <p>
+      Aus den Logfiles erstellen wir Statistiken über die Nutzung der DBT und die Zugriffe auf einzelne Publikationen. Dabei werden die IP-Adressen gekürzt,
+      sodass kein Personenbezug mehr hergestellt werden kann. Eine Auswertung des Nutzungsverhaltens einzelner Personen (Profiling), auch auf Basis der
+      Anmeldung, findet nicht statt. Es werden weder externe Analysedienste noch Tracking-Cookies eingesetzt.
+    </p>
+
+    <h3>V. Cookies und lokaler Speicher</h3>
+    <p>
+      Die DBT setzt ein technisch notwendiges Session-Cookie (MCRSESSIONID), das Ihren Browser während einer Sitzung wiedererkennt, z. B. um eine Anmeldung
+      aufrechtzuerhalten. Es wird beim Beenden des Browsers gelöscht; die zugehörige Sitzung auf dem Server endet spätestens 30 Minuten nach dem letzten
+      Zugriff. Bei der Anmeldung über Ihre Hochschule (Shibboleth) werden zusätzlich die dafür technisch notwendigen Session-Cookies gesetzt.
+      <br />
+      Einzelne Anzeigeeinstellungen (z. B. der gewählte Zitierstil oder Einstellungen des Dokumentenbetrachters) werden im lokalen Speicher Ihres Browsers
+      abgelegt und nicht an uns übertragen.
+    </p>
+
+    <h3>VI. Anmeldung und Benutzerkonten</h3>
+    <p>
+      Für die Suche und den lesenden Zugriff auf frei zugängliche Publikationen ist keine Anmeldung erforderlich. Eine Anmeldung ist nur zum Einstellen und
+      Bearbeiten von Publikationen, für die Verwaltung und Nutzung elektronischer Semesterapparate sowie für zugriffsbeschränkte Inhalte notwendig. Die
+      Anmeldung erfolgt
+    </p>
+    <ul>
+      <li>
+        für Angehörige der beteiligten Hochschulen über die Hochschulkennung per Shibboleth. Ihre Hochschule übermittelt uns dabei Benutzerkennung, Name,
+        E-Mail-Adresse und Status (z. B. Beschäftigte, Studierende);
+      </li>
+      <li>
+        über ein lokales DBT-Benutzerkonto. Gaststudierende und externe Personen können dieses selbst registrieren. Dabei werden Benutzername, Name,
+        E-Mail-Adresse und das Passwort (nur als verschlüsselter Hash) gespeichert. Zur Bestätigung der E-Mail-Adresse erhalten Sie eine E-Mail mit einem
+        Aktivierungslink; die Freischaltung erfolgt durch die DBT-Administration, die über die Registrierung per E-Mail informiert wird.
+      </li>
+    </ul>
+    <p>
+      Im Benutzerkonto werden Benutzerkennung, Name, E-Mail-Adresse, Datum und Uhrzeit der letzten Anmeldung, zugewiesene Rollen sowie ggf.
+      Zugangsschlüssel für zugriffsbeschränkte Inhalte oder Semesterapparate gespeichert. Konten von Personen, die sich über Shibboleth anmelden, werden erst
+      dauerhaft gespeichert, wenn sie eine Publikation oder ein anderes Objekt anlegen. Die Daten dienen
+    </p>
+    <ul>
+      <li>dem Nachweis der Berechtigung zur Nutzung der DBT,</li>
+      <li>der Kommunikation mit Autorinnen und Autoren sowie Lehrenden,</li>
+      <li>dem Nachweis, wer Publikationen eingereicht und geändert hat.</li>
+    </ul>
+
+    <h3>VII. Einstellen und Bearbeiten von Publikationen</h3>
+    <p>
+      Beim Einstellen und Bearbeiten einer Publikation wird zu jedem Datensatz gespeichert, welches Benutzerkonto ihn angelegt bzw. zuletzt geändert hat,
+      jeweils mit Datum und Uhrzeit. Reichen Sie eine Publikation ein, wird die Redaktion der DBT per E-Mail benachrichtigt; die E-Mail enthält neben Titel
+      und Autorenangaben der Publikation Ihren Namen, Ihre Benutzerkennung, Ihre Einrichtung und Ihre E-Mail-Adresse, damit die Redaktion bei Rückfragen
+      Kontakt mit Ihnen aufnehmen kann.
+    </p>
+    <p>Publikationen bleiben dauerhaft in der DBT verfügbar.</p>
+
+    <h3>VIII. Publikationsdaten</h3>
+    <p>
+      Zweck der DBT ist die weltweite Bereitstellung der veröffentlichten Publikationen und ihrer Metadaten. Dazu speichern, verarbeiten und veröffentlichen
+      wir auch personenbezogene Daten der an Publikationen beteiligten Personen:
+    </p>
+    <ul>
+      <li>Namen und Rollen (z. B. Autorin/Autor, Herausgeberin/Herausgeber, Gutachterin/Gutachter)</li>
+      <li>eindeutige Personen-Identifikatoren (z. B. ORCID iD, GND)</li>
+      <li>Angaben zur organisatorischen Zugehörigkeit (z. B. Hochschule, Fakultät, Institut)</li>
+      <li>bei Hochschulschriften ggf. weitere für den Nachweis erforderliche Angaben (z. B. Datum der Prüfung)</li>
+    </ul>
+    <p>
+      Dies dient dem eindeutigen Nachweis und der Anerkennung der Urheberschaft sowie der dauerhaften Zitierbarkeit. Mit den Publikationsmetadaten
+      übermitteln wir diese personenbezogenen Daten an Dritte bzw. stellen sie über Schnittstellen bereit:
+    </p>
+    <ul>
+      <li>an die Deutsche Nationalbibliothek zur Vergabe von Persistent Identifiern (URN) und zur Ablieferung von Pflichtexemplaren bzw. Hochschulschriften</li>
+      <li>an DataCite e. V., Hannover, zur Registrierung von DOIs (Digital Object Identifier)</li>
+      <li>an Dritte weltweit über Schnittstellen wie OAI-PMH (Open Archives Initiative) und das Sitemap-Protokoll</li>
+      <li>an wissenschaftliche und allgemeine Suchmaschinen und Nachweisdienste wie Google Scholar oder BASE</li>
+    </ul>
+
+    <h3>IX. Elektronische Semesterapparate</h3>
+    <p>
+      Für elektronische Semesterapparate speichern wir Name und E-Mail-Adresse der verantwortlichen Lehrenden bzw. Ansprechpersonen. Teilnehmende erhalten
+      den Zugang über einen Zugangsschlüssel, der in ihrem Benutzerkonto gespeichert wird; Name, E-Mail-Adresse und Benutzerkennung der Teilnehmenden sind
+      für die Verantwortlichen des jeweiligen Semesterapparats und die Administration einsehbar. Änderungen an Semesterapparaten werden versioniert
+      gespeichert. Über das Anlegen, Ändern und den Ablauf von Semesterapparaten werden die Lehrenden und die zuständigen Mitarbeitenden der Bibliothek per
+      E-Mail informiert.
+    </p>
+
+    <h3>X. Video-Streaming</h3>
+    <p>
+      Videos werden über einen Streaming-Server ausgeliefert. Zur Absicherung des Zugriffs wird ein zeitlich begrenzter Zugriffsschlüssel erzeugt, in den
+      Ihre IP-Adresse einfließt. Hochgeladene Videos werden auf einem eigenen Server für das Streaming aufbereitet.
+    </p>
+
+    <h3>XI. Externe Dienste</h3>
+    <p>
+      Alle Inhalte, Schriften und Skripte der DBT werden von unseren eigenen Servern ausgeliefert. Nur in folgenden Fällen, die Sie jeweils selbst auslösen,
+      stellt Ihr Browser eine direkte Verbindung zu Servern Dritter her und übermittelt dabei insbesondere Ihre IP-Adresse:
+    </p>
+    <ul>
+      <li>
+        <strong>Kartenanzeige:</strong>
+        Enthält ein Datensatz Geokoordinaten, können Sie per Klick eine Karte anzeigen. Das Kartenmaterial wird dann von OpenStreetMap (OpenStreetMap
+        Foundation, Vereinigtes Königreich) geladen. Für das Vereinigte Königreich besteht ein Angemessenheitsbeschluss der EU-Kommission.
+      </li>
+      <li>
+        <strong>Teilen-Schaltflächen:</strong>
+        Die Schaltflächen zum Teilen einer Publikation in sozialen Netzwerken sind einfache Links. Erst wenn Sie eine Schaltfläche anklicken, werden Sie zum
+        jeweiligen Anbieter weitergeleitet und es werden Daten an diesen übertragen.
+      </li>
+      <li>
+        <strong>Normdatensuche im Erfassungsformular:</strong>
+        Beim Einstellen von Publikationen können angemeldete Personen nach Personen und Körperschaften in Normdateien suchen. Dabei werden der Suchbegriff
+        und Ihre IP-Adresse an die jeweiligen Dienste übermittelt: lobid.org (hbz, Köln), Verbundzentrale des GBV (Göttingen), ROR (Research Organization
+        Registry) und VIAF (OCLC, USA).
+      </li>
+    </ul>
+
+    <h3>XII. Ihre Rechte</h3>
+    <p>
+      Sie haben gegenüber dem Verantwortlichen das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16 DSGVO), Löschung (Art. 17 DSGVO),
+      Einschränkung der Verarbeitung (Art. 18 DSGVO) und Datenübertragbarkeit (Art. 20 DSGVO) sowie das Recht, aus Gründen, die sich aus Ihrer besonderen
+      Situation ergeben, der Verarbeitung Ihrer personenbezogenen Daten zu widersprechen (Art. 21 DSGVO). Eine erteilte Einwilligung können Sie jederzeit
+      mit Wirkung für die Zukunft widerrufen.
+    </p>
+    <p>
+      Sie haben außerdem das Recht auf Beschwerde bei der Aufsichtsbehörde (Art. 77 DSGVO). Zuständig ist der Thüringer Landesbeauftragte für den
+      Datenschutz und die Informationsfreiheit (TLfDI), Häßlerstraße 8, 99096 Erfurt.
+    </p>
+
+    <p>Stand: 30.11.2026</p>
   </section>
 </MyCoReWebPage>
