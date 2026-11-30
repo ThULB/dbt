@@ -27,6 +27,7 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.math.BigInteger;
 import java.net.URI;
+import java.net.URLConnection;
 import java.nio.channels.Channels;
 import java.nio.channels.ReadableByteChannel;
 import java.nio.charset.StandardCharsets;
@@ -73,6 +74,7 @@ import org.mycore.common.processing.MCRProcessableDefaultCollection;
 import org.mycore.common.processing.MCRProcessableManager;
 import org.mycore.common.processing.MCRProcessableRegistry;
 import org.mycore.frontend.MCRFrontendUtil;
+import org.mycore.services.http.MCRHttpUtils;
 import org.mycore.util.concurrent.processing.MCRProcessableExecutor;
 import org.mycore.util.concurrent.processing.MCRProcessableFactory;
 
@@ -85,6 +87,7 @@ import jakarta.ws.rs.client.Client;
 import jakarta.ws.rs.client.ClientBuilder;
 import jakarta.ws.rs.client.Entity;
 import jakarta.ws.rs.client.WebTarget;
+import jakarta.ws.rs.core.HttpHeaders;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 
@@ -594,6 +597,7 @@ public class MediaService {
                         MediaType.APPLICATION_OCTET_STREAM_TYPE));
 
                     try (Response response = webTarget.request(MediaType.TEXT_PLAIN_TYPE)
+                        .header(HttpHeaders.USER_AGENT, MCRHttpUtils.getHttpUserAgent())
                         .post(Entity.entity(formDataMultiPart, formDataMultiPart.getMediaType()))) {
 
                         if (response.getStatus() != 200) {
@@ -640,8 +644,10 @@ public class MediaService {
                     URI website = URI.create(SERVER_ADDRESS + new MessageFormat(CONVERTER_DOWNLOAD_PATH, Locale.ROOT)
                         .format(new Object[] { job.getId().replaceAll(" ", "%20") }));
                     LOGGER.info("download media package from {} to {}", website, tmpFile);
-                    ReadableByteChannel rbc = Channels.newChannel(website.toURL().openStream());
-                    try (FileOutputStream fos = new FileOutputStream(tmpFile.toFile())) {
+                    URLConnection connection = website.toURL().openConnection();
+                    connection.setRequestProperty(HttpHeaders.USER_AGENT, MCRHttpUtils.getHttpUserAgent());
+                    try (ReadableByteChannel rbc = Channels.newChannel(connection.getInputStream());
+                        FileOutputStream fos = new FileOutputStream(tmpFile.toFile())) {
                         fos.getChannel().transferFrom(rbc, 0, Long.MAX_VALUE);
                     }
 
@@ -740,7 +746,9 @@ public class MediaService {
                     .target(MediaService.SERVER_ADDRESS + new MessageFormat(CONVERTER_REMOVE_JOB_PATH, Locale.ROOT)
                         .format(new Object[] { job.getId() }));
 
-                try (Response response = webTarget.request(MediaType.TEXT_PLAIN_TYPE).get()) {
+                try (Response response = webTarget.request(MediaType.TEXT_PLAIN_TYPE)
+                    .header(HttpHeaders.USER_AGENT, MCRHttpUtils.getHttpUserAgent())
+                    .get()) {
                     if (response.getStatus() == 200) {
                         if (Boolean.parseBoolean(response.readEntity(String.class))) {
                             LOGGER.info("Job with id {} was removed.", job.getId());
