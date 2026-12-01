@@ -43,7 +43,7 @@
           <xsl:variable name="maindoc" select="$derivate/mycorederivate/derivate/internals/internal/@maindoc" />
           <xsl:if test="translate(tokenize($maindoc,'\.')[. != ''][position()=last()],'PDF','pdf') = 'pdf'">
             <xsl:variable name="filePath"
-              select="concat(@xlink:href,'/',dbtutils:encode-uri-path($maindoc))" />
+              select="concat(@xlink:href,'/',string-join(tokenize($maindoc, '/') ! encode-for-uri(.), '/'))" />
             <mets:file ID="{@xlink:href}" MIMETYPE="image/jpeg">
               <mets:FLocat LOCTYPE="URL" xlink:href="{$WebApplicationBaseURL}img/pdfthumb/{$filePath}?centerThumb=no" />
             </mets:file>

@@ -62,13 +62,6 @@
         else string(document(concat('callJava:org.mycore.iview2.services.MCRIView2Tools:getSupportedMainFile:', encode-for-uri($derivateId)))/string)" />
   </xsl:function>
 
-  <xsl:function name="dbtutils:encode-uri-path" as="xs:string">
-    <xsl:param name="path" />
-    <xsl:sequence
-      select="if (string($path) = '') then ''
-        else string(document(concat('callJava:org.mycore.common.xml.MCRXMLFunctions:encodeURIPath:', encode-for-uri($path)))/string)" />
-  </xsl:function>
-
   <xsl:function name="dbtversion:version" as="xs:string">
     <xsl:sequence select="string(document('callJava:de.urmel_dl.dbt.common.DBTVersion:getVersion')/string)" />
   </xsl:function>
