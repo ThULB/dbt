@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia';
 import { computed, ref } from 'vue';
-import type { PodcastEpisode } from '../types/types';
+import type { PodcastEpisode, PodcastPlaylist } from '../types/types';
 
 type PlaybackCommand = 'play' | 'pause';
 
@@ -17,7 +17,9 @@ export const usePlayerStore = defineStore('player', () => {
     id: 0,
     command: 'pause',
   });
+  const playbackIntentId = ref(0);
   const playlistTitle = ref('');
+  const playlistImage = ref('');
   const podcastId = ref<string | null>(null);
 
   let playbackRequestId = 0;
@@ -35,13 +37,15 @@ export const usePlayerStore = defineStore('player', () => {
     return episodes.value.findIndex((item) => item.guid === episode.value?.guid);
   });
 
-  function setPlaylist(newEpisodes: PodcastEpisode[], title: string, newPodcastId: string): void {
-    episodes.value = newEpisodes;
-    playlistTitle.value = title;
+  function setPlaylist(playlist: PodcastPlaylist, newPodcastId: string): void {
+    episodes.value = playlist.episodes;
+    playlistTitle.value = playlist.title;
+    playlistImage.value = playlist.image;
     podcastId.value = newPodcastId;
   }
 
   function selectEpisode(newEpisode: PodcastEpisode): void {
+    playbackIntentId.value++;
     episode.value = newEpisode;
     requestPlay();
   }
@@ -77,13 +81,16 @@ export const usePlayerStore = defineStore('player', () => {
   }
 
   function closePlayer(): void {
+    playbackIntentId.value++;
     requestPause();
     isPlaying.value = false;
     episode.value = null;
+    playlistImage.value = '';
     podcastId.value = null;
   }
 
   function togglePlayback(): void {
+    playbackIntentId.value++;
     if (isPlaying.value) {
       requestPause();
     } else {
@@ -124,7 +131,9 @@ export const usePlayerStore = defineStore('player', () => {
     episodes,
     isPlaying,
     playbackRequest,
+    playbackIntentId,
     playlistTitle,
+    playlistImage,
     podcastId,
     currentEpisodeIndex,
     currentTime,

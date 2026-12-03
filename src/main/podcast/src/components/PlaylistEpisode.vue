@@ -20,7 +20,7 @@ function isCurrentEpisode(episode: PodcastEpisode): boolean {
 }
 
 function buildPlayer(episode: PodcastEpisode): void {
-  playerStore.setPlaylist(props.playlistMetadata.episodes, props.playlistMetadata.title, props.podcastId);
+  playerStore.setPlaylist(props.playlistMetadata, props.podcastId);
 
   playerStore.toggleEpisode(episode);
 }

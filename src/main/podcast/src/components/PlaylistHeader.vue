@@ -75,7 +75,7 @@ async function scrollToEpisode(episode: PodcastEpisode): Promise<void> {
 }
 
 async function buildPlayer(episode: PodcastEpisode): Promise<void> {
-  playerStore.setPlaylist(props.playlistMetadata.episodes, props.playlistMetadata.title, props.podcastId);
+  playerStore.setPlaylist(props.playlistMetadata, props.podcastId);
 
   const isAlreadyCurrent = playerStore.episode?.guid === episode.guid;
 
