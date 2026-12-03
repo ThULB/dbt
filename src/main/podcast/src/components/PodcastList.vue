@@ -94,7 +94,7 @@ const visiblePages = computed<(number | string)[]>(() => {
 function createParams(): URLSearchParams {
   const params = new URLSearchParams();
 
-  params.append('fq', 'mods.genre:podcast');
+  params.append('fq', 'mods.genre:podcast_series');
   params.set('wt', 'json');
 
   params.set('rows', `${itemsPerPage.value}`);

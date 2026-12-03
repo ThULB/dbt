@@ -6,7 +6,7 @@ const CATEGORY_PREFIX = 'itunes-podcast:';
 export default async function requestPodcastCategories(): Promise<Set<string>> {
   const params = new URLSearchParams({
     q: '*:*',
-    fq: 'mods.genre:podcast',
+    fq: 'mods.genre:podcast_series',
     rows: '0',
     wt: 'json',
     facet: 'true',
