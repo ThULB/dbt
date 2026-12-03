@@ -35,7 +35,7 @@ async function podcastExists(podcastId: string): Promise<boolean> {
   }
 
   const params = new URLSearchParams();
-  params.append('fq', 'mods.genre:podcast');
+  params.append('fq', 'mods.genre:podcast_series');
   params.append('fq', `id:"${podcastId}"`);
   params.set('rows', '0');
   params.set('wt', 'json');
