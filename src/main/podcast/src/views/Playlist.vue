@@ -47,7 +47,9 @@ async function podcastExists(podcastId: string): Promise<boolean> {
 }
 
 async function getPlaylistMetadata(): Promise<void> {
+  const podcastId = props.podcastId;
   const requestId = ++requestSequence;
+  const isCurrentRequest = () => requestId === requestSequence && podcastId === props.podcastId;
 
   isError.value = false;
   isNotFound.value = false;
@@ -55,9 +57,9 @@ async function getPlaylistMetadata(): Promise<void> {
   playlistMetadata.value = null;
 
   try {
-    const exists = await podcastExists(props.podcastId);
+    const exists = await podcastExists(podcastId);
 
-    if (requestId !== requestSequence) {
+    if (!isCurrentRequest()) {
       return;
     }
 
@@ -66,17 +68,17 @@ async function getPlaylistMetadata(): Promise<void> {
       return;
     }
 
-    const xmlString = await requestReceive(props.podcastId);
+    const xmlString = await requestReceive(podcastId);
+
+    if (!isCurrentRequest()) {
+      return;
+    }
 
     const playlist = parsePodcastXml(xmlString);
-
-    podcastsStore.cachePlaylist(props.podcastId, playlist);
-
-    if (requestId === requestSequence) {
-      playlistMetadata.value = playlist;
-    }
+    podcastsStore.cachePlaylist(podcastId, playlist);
+    playlistMetadata.value = playlist;
   } catch (err) {
-    if (requestId !== requestSequence) {
+    if (!isCurrentRequest()) {
       return;
     }
 
@@ -88,7 +90,7 @@ async function getPlaylistMetadata(): Promise<void> {
     console.error('Podcastdaten konnten nicht geladen werden:', err);
     isError.value = true;
   } finally {
-    if (requestId === requestSequence) {
+    if (isCurrentRequest()) {
       isLoading.value = false;
     }
   }
