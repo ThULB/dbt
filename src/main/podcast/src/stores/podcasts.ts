@@ -81,12 +81,11 @@ export const usePodcastsStore = defineStore('podcasts', () => {
     }
 
     const requestId = ++playRequestSequence;
-    const episodeAtStart = playerStore.episode;
+    const playbackIntentId = playerStore.playbackIntentId;
 
     const playlist = await loadPlaylist(podcastId);
 
-    // Veraltet: inzwischen wurde ein anderer Podcast angefordert oder anderswo eine Folge gestartet.
-    if (requestId !== playRequestSequence || playerStore.episode !== episodeAtStart) {
+    if (requestId !== playRequestSequence || playbackIntentId !== playerStore.playbackIntentId) {
       return;
     }
 
@@ -96,7 +95,7 @@ export const usePodcastsStore = defineStore('podcasts', () => {
       return;
     }
 
-    playerStore.setPlaylist(playlist.episodes, playlist.title, podcastId);
+    playerStore.setPlaylist(playlist, podcastId);
     playerStore.selectEpisode(latestEpisode);
   }
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { usePlayerStore } from '../stores/player';
 
@@ -16,8 +16,17 @@ const audioError = ref(false);
 const loadedEpisodeGuid = ref<string | null>(null);
 const loadedEpisodeUrl = ref<string | null>(null);
 
-const imageLoaded = ref(false);
-const imageError = ref(false);
+const artworkElement = ref<HTMLImageElement | null>(null);
+const artworkRequest = ref(0);
+const artworkIndex = ref(0);
+const artworkUrls = computed(() => {
+  const episode = playerStore.episode;
+  if (!episode) return [];
+
+  const urls = [episode.image.trim(), playerStore.playlistImage.trim()].filter(Boolean);
+  return [...new Set(urls)];
+});
+const artworkUrl = computed(() => artworkUrls.value[artworkIndex.value]);
 const displayedBackgroundImage = ref<string | null>(null);
 
 const isExpanded = ref(false);
@@ -34,20 +43,19 @@ const previousVolume = ref(1);
 const isMuted = ref(false);
 
 watch(
+  [() => playerStore.episode, () => playerStore.playlistImage],
+  () => {
+    artworkRequest.value++;
+    artworkIndex.value = 0;
+    displayedBackgroundImage.value = null;
+  },
+);
+
+watch(
   () => playerStore.episode,
 
   async (episode) => {
-    if (!episode) {
-      displayedBackgroundImage.value = null;
-      return;
-    }
-
-    imageLoaded.value = false;
-    imageError.value = false;
-
-    if (!episode.image) {
-      displayedBackgroundImage.value = null;
-    }
+    if (!episode) return;
 
     audioError.value = false;
     isLoading.value = true;
@@ -115,27 +123,17 @@ function isPlaybackError(error: unknown, name: string): boolean {
 }
 
 function handleArtworkLoad(event: Event): void {
-  const imageUrl = (event.currentTarget as HTMLImageElement).getAttribute('src');
+  if (event.currentTarget !== artworkElement.value) return;
 
-  if (!imageUrl || imageUrl !== playerStore.episode?.image) {
-    return;
-  }
-
-  imageLoaded.value = true;
-  imageError.value = false;
-  displayedBackgroundImage.value = imageUrl;
+  displayedBackgroundImage.value = artworkUrl.value ?? null;
 }
 
 function handleArtworkError(event: Event): void {
-  const imageUrl = (event.currentTarget as HTMLImageElement).getAttribute('src');
+  if (event.currentTarget !== artworkElement.value) return;
 
-  if (imageUrl !== playerStore.episode?.image) {
-    return;
-  }
-
-  imageLoaded.value = false;
-  imageError.value = true;
   displayedBackgroundImage.value = null;
+  artworkIndex.value++;
+  artworkRequest.value++;
 }
 
 function prefersReducedMotion(): boolean {
@@ -410,25 +408,21 @@ onUnmounted(() => {
         >
 
           <img
-              v-if="
-                playerStore.episode?.image &&
-                !imageError
-              "
-              :src="playerStore.episode.image"
+              v-if="artworkUrl && playerStore.episode"
+              :key="artworkRequest"
+              ref="artworkElement"
+              :src="artworkUrl"
               :alt="t('podcast.image.coverAlt', { title: playerStore.episode.title })"
               class="position-absolute top-0 start-0 d-block w-100 h-100 object-fit-cover"
               :class="{
-                'is-loaded': imageLoaded
+                'is-loaded': displayedBackgroundImage === artworkUrl
               }"
               @load="handleArtworkLoad"
               @error="handleArtworkError"
           >
 
           <span
-              v-if="
-                !imageLoaded ||
-                imageError
-              "
+              v-if="!artworkUrl"
               class="playlist-player__artwork-placeholder position-absolute top-0 start-0 d-grid w-100 h-100"
               aria-hidden="true"
           >
