@@ -1,30 +1,22 @@
-name: CI
+name: Pull Request Checks
 
 on:
-  push:
   pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   build:
-    name: Verify
-    uses: apache/maven-gh-actions-shared/.github/workflows/maven-verify.yml@v3
+    concurrency:
+      group: pr-checks-${{ github.repository }}-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
+    uses: MyCoRe-Org/github-workflows/.github/workflows/maven-build.yml@v1
     with:
-      ff-site-goal: ''
-      ff-os: 'ubuntu-24.04'
-      ff-jdk: '21'
-      ff-goal: '-P run-its verify'
-      ff-site-run: false
-      failure-upload-path: |
-          ./**/surefire-reports
-          ./**/failsafe-reports
-          ./**/screenshots
-          ./**/*error*.log
-          ./**/*test.log
-      matrix-exclude: >
-        [
-          {"os": "macOS-latest"},
-          {"os": "windows-latest"},
-          {"jdk": "8"},
-          {"jdk": "17"},
-          {"os": "ubuntu-latest", "jdk": "21"}
-        ]
+      java-version: '21'
+      maven-args: --batch-mode -U verify
+      failure-logs: |
+        ./**/surefire-reports
+        ./**/failsafe-reports
+        ./**/*error*.log
+        ./**/*test.log
