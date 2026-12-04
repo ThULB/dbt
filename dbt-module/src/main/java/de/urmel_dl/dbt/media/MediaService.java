@@ -27,6 +27,7 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.math.BigInteger;
 import java.net.URI;
+import java.net.URLConnection;
 import java.nio.channels.Channels;
 import java.nio.channels.ReadableByteChannel;
 import java.nio.charset.StandardCharsets;
@@ -50,6 +51,9 @@ import java.util.Optional;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
+import java.util.function.Predicate;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -70,6 +74,7 @@ import org.mycore.common.processing.MCRProcessableDefaultCollection;
 import org.mycore.common.processing.MCRProcessableManager;
 import org.mycore.common.processing.MCRProcessableRegistry;
 import org.mycore.frontend.MCRFrontendUtil;
+import org.mycore.services.http.MCRHttpUtils;
 import org.mycore.util.concurrent.processing.MCRProcessableExecutor;
 import org.mycore.util.concurrent.processing.MCRProcessableFactory;
 
@@ -82,6 +87,7 @@ import jakarta.ws.rs.client.Client;
 import jakarta.ws.rs.client.ClientBuilder;
 import jakarta.ws.rs.client.Entity;
 import jakarta.ws.rs.client.WebTarget;
+import jakarta.ws.rs.core.HttpHeaders;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 
@@ -121,6 +127,18 @@ public class MediaService {
     private static final MCRCache<String, List<Path>> SUBT_FILES_CACHE = new MCRCache<>(1000L, "SubFileCache");
 
     private static final List<String> CP_SUBT_FILE_EXT = Arrays.asList(".vtt", ".srt");
+
+    /**
+     * Prefix of a subtitle that was imported from a derivate, e.g. <code>imported.en.vtt</code>. It's
+     * a fixed name, so it can't clash with a generated subtitle, and it ends on the language, so the
+     * player can detect it.
+     */
+    private static final String IMPORTED_SUBT_FILE_PREFIX = "imported.";
+
+    private static final String IMPORTED_SUBT_FILE_EXT = ".vtt";
+
+    /** A language code like <code>en</code> or <code>en-US</code>. Only the first part is used. */
+    private static final Pattern LANGUAGE_CODE = Pattern.compile("([a-z]{2,3})(-[a-z0-9]+)*");
 
     private static final Closeable TASK_SHUTDOWNHANDLER = new Closeable() {
         @Override
@@ -345,6 +363,109 @@ public class MediaService {
         return SUBT_STORAGE_PATH.resolve(id).resolve(fileName);
     }
 
+    public static boolean isSubtitleSupported(Path path) {
+        return path.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".vtt");
+    }
+
+    public static Optional<Path> findSubtitleFile(Path mediaFile) throws IOException {
+        return findSibling(mediaFile, MediaService::isSubtitleSupported);
+    }
+
+    public static Optional<Path> findMediaFile(Path subtitleFile) throws IOException {
+        return findSibling(subtitleFile, MediaService::isMediaSupported);
+    }
+
+    /**
+     * Returns the file from the same directory, that has the same name but another type.
+     */
+    private static Optional<Path> findSibling(Path file, Predicate<Path> filter) throws IOException {
+        Path dir = file.getParent();
+
+        if (dir == null || Files.notExists(dir)) {
+            return Optional.empty();
+        }
+
+        String baseName = baseName(file);
+
+        try (Stream<Path> fs = Files.list(dir)) {
+            return fs.filter(f -> filter.test(f) && baseName.equalsIgnoreCase(baseName(f)))
+                    .sorted(Comparator.comparing(f -> f.getFileName().toString()))
+                    .findFirst();
+        }
+    }
+
+    private static String baseName(Path file) {
+        String fn = file.getFileName().toString();
+        int pos = fn.lastIndexOf(".");
+        return pos > 0 ? fn.substring(0, pos) : fn;
+    }
+
+    public static void importSubtitleFile(String id, Path subtitleFile, String language) throws IOException {
+        // an imported subtitle replaces the generated ones, so an unusable one must not be taken
+        if (!isWebVTTWithCues(subtitleFile)) {
+            LOGGER.warn("Ignore subtitle {}: it holds no timings. The generated subtitles are kept, "
+                + "the file has to be corrected and uploaded again.", subtitleFile);
+            return;
+        }
+
+        Path storePath = SUBT_STORAGE_PATH.resolve(id);
+
+        if (Files.notExists(storePath)) {
+            Files.createDirectories(storePath);
+        }
+
+        // the language may have changed since the last import, so the old file must go
+        deleteImportedSubtitleFile(id);
+
+        Path target = storePath.resolve(importedSubtitleFileName(language));
+        LOGGER.info("import subtitle {} to {}", subtitleFile, target);
+        Files.copy(subtitleFile, target, StandardCopyOption.REPLACE_EXISTING);
+        SUBT_FILES_CACHE.remove(id);
+    }
+
+    static String importedSubtitleFileName(String language) {
+        return Optional.ofNullable(language)
+            .map(l -> LANGUAGE_CODE.matcher(l.trim().toLowerCase(Locale.ROOT)))
+            .filter(Matcher::matches)
+            .map(m -> IMPORTED_SUBT_FILE_PREFIX + m.group(1) + IMPORTED_SUBT_FILE_EXT)
+            .orElse("imported" + IMPORTED_SUBT_FILE_EXT);
+    }
+
+    private static boolean isImportedSubtitle(Path file) {
+        String fn = file.getFileName().toString();
+        return fn.startsWith(IMPORTED_SUBT_FILE_PREFIX) && fn.endsWith(IMPORTED_SUBT_FILE_EXT);
+    }
+
+    /**
+     * Returns true, if given file is a WebVTT file with at least one cue timing.
+     */
+    private static boolean isWebVTTWithCues(Path subtitleFile) throws IOException {
+        String vtt = Files.readString(subtitleFile, StandardCharsets.UTF_8);
+        // a WebVTT file may start with a byte order mark UTF-8
+        if (vtt.startsWith("\uFEFF")) {
+            vtt = vtt.substring(1);
+        }
+        return vtt.startsWith("WEBVTT") && vtt.contains("-->");
+    }
+
+    public static void deleteImportedSubtitleFile(String id) throws IOException {
+        Path storePath = SUBT_STORAGE_PATH.resolve(id);
+        if (Files.notExists(storePath)) {
+            return;
+        }
+        List<Path> imported;
+        try (Stream<Path> fs = Files.list(storePath)) {
+            imported = fs.filter(MediaService::isImportedSubtitle).toList();
+        }
+        for (Path target : imported) {
+            Files.delete(target);
+            LOGGER.info("deleted imported subtitle {}", target);
+        }
+        if (!imported.isEmpty()) {
+            SUBT_FILES_CACHE.remove(id);
+        }
+    }
+
     public static void deleteMediaFiles(String id) throws IOException {
         deleteFiles(MEDIA_STORAGE_PATH.resolve(id));
         MEDIA_FILES_CACHE.remove(id);
@@ -408,11 +529,19 @@ public class MediaService {
 
     public static Sources buildSubtitleSources(String id) {
         return Optional.ofNullable(getSubtitleFiles(id))
-            .map(f -> new Sources(id,
+                .map(MediaService::preferImportedSubtitle)
+                .map(f -> new Sources(id,
                 f.stream().map(Path::getFileName).sorted()
                     .map(file -> new Source(getSubtitleMimeType(file), file.toString()))
                     .collect(Collectors.toList())))
             .orElse(null);
+    }
+
+    private static List<Path> preferImportedSubtitle(List<Path> files) {
+        return files.stream().filter(MediaService::isImportedSubtitle)
+                .findFirst()
+                .map(List::of)
+                .orElse(files);
     }
 
     /**
@@ -468,6 +597,7 @@ public class MediaService {
                         MediaType.APPLICATION_OCTET_STREAM_TYPE));
 
                     try (Response response = webTarget.request(MediaType.TEXT_PLAIN_TYPE)
+                        .header(HttpHeaders.USER_AGENT, MCRHttpUtils.getHttpUserAgent())
                         .post(Entity.entity(formDataMultiPart, formDataMultiPart.getMediaType()))) {
 
                         if (response.getStatus() != 200) {
@@ -514,8 +644,10 @@ public class MediaService {
                     URI website = URI.create(SERVER_ADDRESS + new MessageFormat(CONVERTER_DOWNLOAD_PATH, Locale.ROOT)
                         .format(new Object[] { job.getId().replaceAll(" ", "%20") }));
                     LOGGER.info("download media package from {} to {}", website, tmpFile);
-                    ReadableByteChannel rbc = Channels.newChannel(website.toURL().openStream());
-                    try (FileOutputStream fos = new FileOutputStream(tmpFile.toFile())) {
+                    URLConnection connection = website.toURL().openConnection();
+                    connection.setRequestProperty(HttpHeaders.USER_AGENT, MCRHttpUtils.getHttpUserAgent());
+                    try (ReadableByteChannel rbc = Channels.newChannel(connection.getInputStream());
+                        FileOutputStream fos = new FileOutputStream(tmpFile.toFile())) {
                         fos.getChannel().transferFrom(rbc, 0, Long.MAX_VALUE);
                     }
 
@@ -614,7 +746,9 @@ public class MediaService {
                     .target(MediaService.SERVER_ADDRESS + new MessageFormat(CONVERTER_REMOVE_JOB_PATH, Locale.ROOT)
                         .format(new Object[] { job.getId() }));
 
-                try (Response response = webTarget.request(MediaType.TEXT_PLAIN_TYPE).get()) {
+                try (Response response = webTarget.request(MediaType.TEXT_PLAIN_TYPE)
+                    .header(HttpHeaders.USER_AGENT, MCRHttpUtils.getHttpUserAgent())
+                    .get()) {
                     if (response.getStatus() == 200) {
                         if (Boolean.parseBoolean(response.readEntity(String.class))) {
                             LOGGER.info("Job with id {} was removed.", job.getId());

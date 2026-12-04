@@ -12,9 +12,4 @@ public class DBTBlockedContentITCase extends MIRBlockedContentITCase {
         return new DBTControllerFactory(driver, appURL);
     }
 
-    @Override
-    protected String getAdminEditorLinkText() {
-        return "Bearbeiten dieses Dokumentes";
-    }
-
 }

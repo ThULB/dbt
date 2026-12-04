@@ -46,6 +46,7 @@ import org.jdom2.Document;
 import org.jdom2.Element;
 import org.jdom2.JDOMException;
 import org.jdom2.input.SAXBuilder;
+import org.mycore.services.http.MCRHttpUtils;
 
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
@@ -663,6 +664,7 @@ public class OPCConnector {
         urlConn.setInstanceFollowRedirects(false);
         urlConn.setDoInput(true);
         urlConn.setUseCaches(false);
+        urlConn.setRequestProperty("User-Agent", MCRHttpUtils.getHttpUserAgent());
 
         if (cookies != null) {
             urlConn.setRequestProperty("Cookie", cookies);
