@@ -63,12 +63,12 @@ public class MigrationCommands extends MCRAbstractCommands {
     @MCRCommand(syntax = "fix objects for base {0} with file {1}",
         help = "transforms all mycore objects for base {0} with the given file or URL {1}")
     public static List<String> xsltObjects(final String base, final String xslFile) throws Exception {
-        URI styleFile = MigrationCommands.class.getResource("/xsl/" + xslFile).toURI();
+        URI styleFile = MigrationCommands.class.getResource("/xslt/" + xslFile).toURI();
 
         List<String> cmds = new ArrayList<String>();
         String sf = styleFile.toString();
 
-        MCRXMLMetadataManager mm = MCRXMLMetadataManager.getInstance();
+        MCRXMLMetadataManager mm = MCRXMLMetadataManager.obtainInstance();
         mm.listIDsForBase(base).forEach(id -> {
             cmds.add(new MessageFormat("xslt {0} with file {1}", Locale.ROOT)
                 .format(new Object[] { id, sf }));
