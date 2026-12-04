@@ -48,13 +48,6 @@
       select="string(document(concat('callJava:de.urmel_dl.dbt.media.MediaService:buildInternalId:', encode-for-uri($input)))/string)" />
   </xsl:function>
 
-  <xsl:function name="dbtutils:url-decode" as="xs:string">
-    <xsl:param name="input" />
-    <xsl:sequence
-      select="if (string($input) = '') then ''
-        else string(document(concat('callJava:java.net.URLDecoder:decode:', encode-for-uri($input), ':UTF-8'))/string)" />
-  </xsl:function>
-
   <xsl:function name="dbtutils:get-supported-main-file" as="xs:string">
     <xsl:param name="derivateId" />
     <xsl:sequence

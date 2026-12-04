@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xsl:stylesheet version="3.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:mets="http://www.loc.gov/METS/"
   xmlns:mods="http://www.loc.gov/mods/v3" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  xmlns:dbtutils="https://www.db-thueringen.de/xslt/utils" exclude-result-prefixes="#all">
+  xmlns:dbtutils="https://www.db-thueringen.de/xslt/utils" xmlns:mcrurl="http://www.mycore.de/xslt/url" exclude-result-prefixes="#all">
   <xsl:include href="resource:xslt/mods2record.xsl" />
   <xsl:include href="resource:xslt/mods2mods.xsl" />
   <xsl:template match="mycoreobject" mode="metadata">
@@ -43,7 +43,7 @@
           <xsl:variable name="maindoc" select="$derivate/mycorederivate/derivate/internals/internal/@maindoc" />
           <xsl:if test="translate(tokenize($maindoc,'\.')[. != ''][position()=last()],'PDF','pdf') = 'pdf'">
             <xsl:variable name="filePath"
-              select="concat(@xlink:href,'/',string-join(tokenize($maindoc, '/') ! encode-for-uri(.), '/'))" />
+              select="concat(@xlink:href,'/',mcrurl:encode-uri-path($maindoc))" />
             <mets:file ID="{@xlink:href}" MIMETYPE="image/jpeg">
               <mets:FLocat LOCTYPE="URL" xlink:href="{$WebApplicationBaseURL}img/pdfthumb/{$filePath}?centerThumb=no" />
             </mets:file>

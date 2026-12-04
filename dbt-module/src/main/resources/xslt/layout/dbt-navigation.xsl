@@ -136,7 +136,7 @@
       <xsl:variable name="address">
         <xsl:choose>
           <xsl:when test="string-length($URLParam) &gt; 0">
-            <xsl:value-of select="concat('/', substring-after(dbtutils:url-decode($URLParam), $WebApplicationBaseURL))" />
+            <xsl:value-of select="concat('/', substring-after(mcrurl:decode-uri-path($URLParam), $WebApplicationBaseURL))" />
           </xsl:when>
           <xsl:otherwise>
             <xsl:value-of select="concat('/', substring-after($Referer, $WebApplicationBaseURL))" />

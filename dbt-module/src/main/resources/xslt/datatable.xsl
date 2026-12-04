@@ -41,7 +41,8 @@
 
   <xsl:function name="dbtutils:url-param" as="xs:string">
     <xsl:param name="par" as="xs:string" />
-    <xsl:sequence select="dbtutils:url-decode(mcrurl:get-param($RequestURL, $par))" />
+    <!-- form-encoded parameter value: '+' is a space -->
+    <xsl:sequence select="mcrurl:decode-uri-path(replace(mcrurl:get-param($RequestURL, $par), '\+', ' '))" />
   </xsl:function>
 
   <xsl:template mode="dataTable" match="*">
