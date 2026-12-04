@@ -1,7 +1,8 @@
 name: Snapshot
 
 # Builds the version branches and publishes the jar of the last successful build as asset of the pre-release
-# "snapshot-<branch>", e.g. https://github.com/ThULB/dbt/releases/tag/snapshot-2025.06.x
+# "snapshot-<version>", where <version> is the project version of the pom.xml without "-SNAPSHOT",
+# e.g. https://github.com/ThULB/dbt/releases/tag/snapshot-2026.06
 on:
   push:
     branches:
@@ -72,7 +73,7 @@ jobs:
           name: snapshot
           path: dist
 
-      - name: Update release snapshot-${{ github.ref_name }}
+      - name: Update snapshot release
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -82,7 +83,6 @@ jobs:
           KEEP: '10'
         run: |
           set -euo pipefail
-          TAG="snapshot-${BRANCH}"
           NOW=$(date -u +%s)
 
           # a newer commit on the branch publishes itself
@@ -92,19 +92,30 @@ jobs:
             exit 0
           fi
 
-          # dbt-module-2026.06-SNAPSHOT.jar -> dbt-module-2026.06-20261204.153012-1a2b3c4.jar
-          STAMP="$(date -u -d "@${NOW}" +%Y%m%d.%H%M%S)-${GITHUB_SHA::7}"
           shopt -s nullglob
-          JARS=(dist/*-SNAPSHOT.jar)
+          JARS=(dist/dbt-module-*-SNAPSHOT.jar)
           if [ "${#JARS[@]}" -ne 1 ]; then
-            echo "::error::Expected exactly one *-SNAPSHOT.jar, found: ${JARS[*]:-none}"
+            echo "::error::Expected exactly one dbt-module-*-SNAPSHOT.jar, found: ${JARS[*]:-none}"
             exit 1
           fi
           SNAPSHOT_JAR=$(basename "${JARS[0]}")
+
+          # the release is named after the project version in the pom.xml:
+          # dbt-module-2026.06-SNAPSHOT.jar -> 2026.06 -> snapshot-2026.06
+          VERSION="${SNAPSHOT_JAR#dbt-module-}"
+          VERSION="${VERSION%-SNAPSHOT.jar}"
+          if ! [[ "${VERSION}" =~ ^[0-9A-Za-z][0-9A-Za-z._-]*$ ]]; then
+            echo "::error::Unexpected project version '${VERSION}' in ${SNAPSHOT_JAR}"
+            exit 1
+          fi
+          TAG="snapshot-${VERSION}"
+
+          # dbt-module-2026.06-SNAPSHOT.jar -> dbt-module-2026.06-20261204.153012-1a2b3c4.jar
+          STAMP="$(date -u -d "@${NOW}" +%Y%m%d.%H%M%S)-${GITHUB_SHA::7}"
           JAR="${SNAPSHOT_JAR%-SNAPSHOT.jar}-${STAMP}.jar"
           mv "${JARS[0]}" "dist/${JAR}"
 
-          NOTES="Last successful build of \`${BRANCH}\`
+          NOTES="Last successful build of version ${VERSION}-SNAPSHOT from \`${BRANCH}\`
 
           - File: ${JAR}
           - Commit: ${GITHUB_SHA}
@@ -116,7 +127,7 @@ jobs:
 
           if ! gh release view "${TAG}" >/dev/null 2>&1; then
             gh release create "${TAG}" --target "${GITHUB_SHA}" --prerelease --latest=false \
-              --title "Snapshot ${BRANCH}" --notes "${NOTES}"
+              --title "Snapshot ${VERSION}" --notes "${NOTES}"
           fi
 
           gh release upload "${TAG}" "dist/${JAR}"
