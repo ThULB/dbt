@@ -81,6 +81,29 @@ public class MIRStructureValidatorTest {
     }
 
     @Test
+    public void acceptsPodcastSeriesWithAdditionalGenre() {
+        Element mods = new Element("mods", MCRConstants.MODS_NAMESPACE)
+            .addContent(new Element("genre", MCRConstants.MODS_NAMESPACE)
+                .setAttribute("type", "intern")
+                .setAttribute("valueURI", "http://www.mycore.org/classifications/mir_genres#podcast_series"))
+            .addContent(new Element("genre", MCRConstants.MODS_NAMESPACE)
+                .setAttribute("type", "intern")
+                .setAttribute("valueURI", "http://www.mycore.org/classifications/mir_genres#audio"));
+        Element metadata = new Element("metadata")
+            .addContent(new Element("def.modsContainer")
+                .addContent(new Element("modsContainer").addContent(mods)));
+
+        // same XPath as the podcast episode host rule in editor-podcast.xed
+        String xPath = "def.modsContainer/modsContainer/mods:mods/mods:genre[@type='intern']/@valueURI"
+            + " = 'http://www.mycore.org/classifications/mir_genres#podcast_series'";
+        assertTrue(MIRStructureValidator.test(metadata, xPath));
+
+        mods.getChildren("genre", MCRConstants.MODS_NAMESPACE).getFirst()
+            .setAttribute("valueURI", "http://www.mycore.org/classifications/mir_genres#podcast_episode");
+        assertFalse(MIRStructureValidator.test(metadata, xPath));
+    }
+
+    @Test
     public void rejectsMetadataOfInvalidObjectId() {
         assertFalse(MIRStructureValidator.testMetadata("not-an-object-id", "true()"));
     }
