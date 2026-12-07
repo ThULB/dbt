@@ -143,9 +143,17 @@ watch(
         >
           <div class="episode-list__collapse-inner overflow-hidden">
             <div class="accordion-body">
-              <p class="small text-body-secondary">
-                <time>{{ formatDate(episode.pubDate) }}</time>
-              </p>
+              <dl v-if="openEpisodeGuid === episode.guid" class="row gx-0 small">
+                <dt class="col-12 col-sm-3 text-break">{{ t('podcast.details.publicationDate') }}:</dt>
+                <dd class="col-12 col-sm-9">
+                  <time>{{ formatDate(episode.pubDate) }}</time>
+                </dd>
+
+                <template v-if="episode.author.length">
+                  <dt class="col-12 col-sm-3">{{ t('podcast.details.authors') }}:</dt>
+                  <dd class="col-12 col-sm-9 text-break">{{ episode.author.join(', ') }}</dd>
+                </template>
+              </dl>
 
               <div
                   v-html="episode.description"
