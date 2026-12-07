@@ -93,7 +93,7 @@ watch(
                 :aria-controls="`episode-${index}`"
                 @click="toggleEpisodeDetails(episode.guid)"
             >
-              <span class="episode-list__title">{{ episode.title }}</span>
+              <span class="episode-list__title" :title="episode.title">{{ episode.title }}</span>
             </button>
           </h3>
 
@@ -244,6 +244,13 @@ watch(
     min-width: 0;
     padding-right: var(--episode-action-space);
     overflow-wrap: anywhere;
+
+    .episode-list__toggle.collapsed & {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
   }
 
   &__collapse {
