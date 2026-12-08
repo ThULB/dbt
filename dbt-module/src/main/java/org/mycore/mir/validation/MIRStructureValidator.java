@@ -76,6 +76,24 @@ public final class MIRStructureValidator {
             : new Element("structure");
     }
 
+    public static String podcastAudioError(String objectId) {
+        try {
+            MCRObjectID id = MCRObjectID.getInstance(objectId);
+            return MCRFrontendUtil.getCurrentServletJob()
+                .map(job -> getObjectCache(job.getRequest()).podcastAudioErrors.computeIfAbsent(id,
+                    MIRStructureValidator::validatePodcastAudio))
+                .orElseGet(() -> validatePodcastAudio(id));
+        } catch (RuntimeException e) {
+            LOGGER.error("Unable to validate podcast audio for {}", objectId, e);
+            return PodcastEpisodeAudioValidation.UNSUPPORTED_AUDIO;
+        }
+    }
+
+    private static String validatePodcastAudio(MCRObjectID id) {
+        boolean allowLegacy = PodcastEpisodeAudioValidation.isPublishedEpisode(id);
+        return PodcastEpisodeAudio.find(id, allowLegacy).error();
+    }
+
     /**
      * Evaluates the given XPath with the stored object's {@code metadata} element as context node.
      * <p>
@@ -109,6 +127,10 @@ public final class MIRStructureValidator {
     }
 
     private static Optional<Element> getObject(HttpServletRequest request, MCRObjectID objectId) {
+        return getObjectCache(request).objects.computeIfAbsent(objectId, MIRStructureValidator::loadObject);
+    }
+
+    private static ObjectCache getObjectCache(HttpServletRequest request) {
         Object attribute = request.getAttribute(OBJECT_CACHE_ATTRIBUTE);
         ObjectCache cache;
         if (attribute instanceof ObjectCache objectCache) {
@@ -117,7 +139,7 @@ public final class MIRStructureValidator {
             cache = new ObjectCache();
             request.setAttribute(OBJECT_CACHE_ATTRIBUTE, cache);
         }
-        return cache.objects.computeIfAbsent(objectId, MIRStructureValidator::loadObject);
+        return cache;
     }
 
     private static Optional<Element> loadObject(MCRObjectID objectId) {
@@ -132,5 +154,6 @@ public final class MIRStructureValidator {
     private static final class ObjectCache {
 
         private final Map<MCRObjectID, Optional<Element>> objects = new HashMap<>();
+        private final Map<MCRObjectID, String> podcastAudioErrors = new HashMap<>();
     }
 }
