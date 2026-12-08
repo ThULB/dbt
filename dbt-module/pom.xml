@@ -482,11 +482,6 @@
       <artifactId>mycore-viewer</artifactId>
     </dependency>
     <dependency>
-      <groupId>org.mycore</groupId>
-      <artifactId>mycore-webtools</artifactId>
-      <scope>provided</scope>
-    </dependency>
-    <dependency>
       <groupId>org.mycore.mir</groupId>
       <artifactId>mir-module</artifactId>
       <exclusions>
@@ -496,6 +491,11 @@
           <artifactId>bibsonomy-bibtex-parser</artifactId>
         </exclusion>
       </exclusions>
+    </dependency>
+    <dependency>
+      <groupId>org.mycore</groupId>
+      <artifactId>mycore-webtools</artifactId>
+      <scope>provided</scope>
     </dependency>
     <dependency>
       <groupId>org.eclipse.parsson</groupId>
