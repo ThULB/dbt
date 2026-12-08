@@ -38,6 +38,7 @@
     <media.projectBase>${project.build.directory}/media</media.projectBase>
     <mir-layout-assets>${project.build.directory}/mir-layout-assets</mir-layout-assets>
     <mir.version>2026.06.1-SNAPSHOT</mir.version>
+    <node.version>v24.23.0</node.version>
     <npm.version>10.9.2</npm.version>
     <rcclient.projectBase>${project.build.directory}/rcclient</rcclient.projectBase>
     <solr-runner.solrVersionString>9.10.1</solr-runner.solrVersionString>
