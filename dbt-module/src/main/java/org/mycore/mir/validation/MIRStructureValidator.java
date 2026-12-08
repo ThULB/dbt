@@ -31,16 +31,17 @@ import org.jdom2.JDOMException;
 import org.mycore.common.MCRException;
 import org.mycore.common.xml.MCRXPathEvaluator;
 import org.mycore.datamodel.common.MCRXMLMetadataManager;
+import org.mycore.datamodel.metadata.MCRMetadataManager;
 import org.mycore.datamodel.metadata.MCRObjectID;
 import org.mycore.frontend.MCRFrontendUtil;
 
 import jakarta.servlet.http.HttpServletRequest;
 
 /**
- * Evaluates XPath expressions against the stored repository version of an object.
+ * Evaluates XPath expressions against an object's expanded structure or stored metadata.
  * <p>
- * {@link #test(String, String)} uses the object's {@code structure} element as context node,
- * {@link #testMetadata(String, String)} its {@code metadata} element. Objects are loaded at most once per request.
+ * {@link #test(String, String)} uses the expanded {@code structure} element as context node,
+ * {@link #testMetadata(String, String)} the stored {@code metadata} element.
  */
 public final class MIRStructureValidator {
 
@@ -52,7 +53,7 @@ public final class MIRStructureValidator {
     }
 
     /**
-     * Evaluates the given XPath with the object's {@code structure} element as context node.
+     * Evaluates the given XPath with the object's expanded {@code structure} element as context node.
      * <p>
      * If the object is not stored yet, an empty {@code structure} element is used.
      *
@@ -62,14 +63,17 @@ public final class MIRStructureValidator {
      */
     public static boolean test(String objectId, String xPath) {
         try {
-            Element structure = getObject(MCRObjectID.getInstance(objectId))
-                .map(object -> object.getChild("structure"))
-                .orElse(null);
-            return test(structure == null ? new Element("structure") : structure, xPath);
+            return test(getExpandedStructure(MCRObjectID.getInstance(objectId)), xPath);
         } catch (RuntimeException e) {
             LOGGER.error("Unable to validate structure of {} with XPath {}", objectId, xPath, e);
             return false;
         }
+    }
+
+    static Element getExpandedStructure(MCRObjectID id) {
+        return MCRMetadataManager.exists(id)
+            ? MCRMetadataManager.retrieveMCRExpandedObject(id).getStructure().createXML()
+            : new Element("structure");
     }
 
     /**
