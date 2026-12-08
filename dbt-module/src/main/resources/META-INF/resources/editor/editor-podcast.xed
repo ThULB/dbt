@@ -175,11 +175,23 @@
                   display="global"
                   i18n="mir.validation.podcast_episode.children" />
     <xed:validate xpath="/mycoreobject"
-                  test="xed:call-java('org.mycore.mir.validation.MIRStructureValidator','test', string(@ID), &quot;count(derobjects/derobject[classification/@categid='content']) = 1&quot;)"
+                  test="xed:call-java('org.mycore.mir.validation.MIRStructureValidator','podcastAudioError', string(@ID)) != 'mir.validation.podcast_episode.content'"
                   force-check="true"
                   relevant-if="service/servstates/servstate[@classid='state']/@categid='published' and metadata/def.modsContainer/modsContainer/mods:mods/mods:genre[@type='intern']/@valueURIxEditor='podcast_episode'"
                   display="global"
                   i18n="mir.validation.podcast_episode.content" />
+    <xed:validate xpath="/mycoreobject"
+                  test="xed:call-java('org.mycore.mir.validation.MIRStructureValidator','podcastAudioError', string(@ID)) != 'mir.validation.podcast_episode.audio.missing'"
+                  force-check="true"
+                  relevant-if="service/servstates/servstate[@classid='state']/@categid='published' and metadata/def.modsContainer/modsContainer/mods:mods/mods:genre[@type='intern']/@valueURIxEditor='podcast_episode'"
+                  display="global"
+                  i18n="mir.validation.podcast_episode.audio.missing" />
+    <xed:validate xpath="/mycoreobject"
+                  test="xed:call-java('org.mycore.mir.validation.MIRStructureValidator','podcastAudioError', string(@ID)) != 'mir.validation.podcast_episode.audio.unsupported'"
+                  force-check="true"
+                  relevant-if="service/servstates/servstate[@classid='state']/@categid='published' and metadata/def.modsContainer/modsContainer/mods:mods/mods:genre[@type='intern']/@valueURIxEditor='podcast_episode'"
+                  display="global"
+                  i18n="mir.validation.podcast_episode.audio.unsupported" />
     <xed:validate xpath="/mycoreobject"
                   test="xed:call-java('org.mycore.mir.validation.MIRStructureValidator','test', string(@ID), &quot;count(derobjects/derobject[classification/@categid='thumbnail']) &lt;= 1&quot;)"
                   force-check="true"

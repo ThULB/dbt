@@ -31,16 +31,17 @@ import org.jdom2.JDOMException;
 import org.mycore.common.MCRException;
 import org.mycore.common.xml.MCRXPathEvaluator;
 import org.mycore.datamodel.common.MCRXMLMetadataManager;
+import org.mycore.datamodel.metadata.MCRMetadataManager;
 import org.mycore.datamodel.metadata.MCRObjectID;
 import org.mycore.frontend.MCRFrontendUtil;
 
 import jakarta.servlet.http.HttpServletRequest;
 
 /**
- * Evaluates XPath expressions against the stored repository version of an object.
+ * Evaluates XPath expressions against an object's expanded structure or stored metadata.
  * <p>
- * {@link #test(String, String)} uses the object's {@code structure} element as context node,
- * {@link #testMetadata(String, String)} its {@code metadata} element. Objects are loaded at most once per request.
+ * {@link #test(String, String)} uses the expanded {@code structure} element as context node,
+ * {@link #testMetadata(String, String)} the stored {@code metadata} element.
  */
 public final class MIRStructureValidator {
 
@@ -52,7 +53,7 @@ public final class MIRStructureValidator {
     }
 
     /**
-     * Evaluates the given XPath with the object's {@code structure} element as context node.
+     * Evaluates the given XPath with the object's expanded {@code structure} element as context node.
      * <p>
      * If the object is not stored yet, an empty {@code structure} element is used.
      *
@@ -62,14 +63,35 @@ public final class MIRStructureValidator {
      */
     public static boolean test(String objectId, String xPath) {
         try {
-            Element structure = getObject(MCRObjectID.getInstance(objectId))
-                .map(object -> object.getChild("structure"))
-                .orElse(null);
-            return test(structure == null ? new Element("structure") : structure, xPath);
+            return test(getExpandedStructure(MCRObjectID.getInstance(objectId)), xPath);
         } catch (RuntimeException e) {
             LOGGER.error("Unable to validate structure of {} with XPath {}", objectId, xPath, e);
             return false;
         }
+    }
+
+    static Element getExpandedStructure(MCRObjectID id) {
+        return MCRMetadataManager.exists(id)
+            ? MCRMetadataManager.retrieveMCRExpandedObject(id).getStructure().createXML()
+            : new Element("structure");
+    }
+
+    public static String podcastAudioError(String objectId) {
+        try {
+            MCRObjectID id = MCRObjectID.getInstance(objectId);
+            return MCRFrontendUtil.getCurrentServletJob()
+                .map(job -> getObjectCache(job.getRequest()).podcastAudioErrors.computeIfAbsent(id,
+                    MIRStructureValidator::validatePodcastAudio))
+                .orElseGet(() -> validatePodcastAudio(id));
+        } catch (RuntimeException e) {
+            LOGGER.error("Unable to validate podcast audio for {}", objectId, e);
+            return PodcastEpisodeAudioValidation.UNSUPPORTED_AUDIO;
+        }
+    }
+
+    private static String validatePodcastAudio(MCRObjectID id) {
+        boolean allowLegacy = PodcastEpisodeAudioValidation.isPublishedEpisode(id);
+        return PodcastEpisodeAudio.find(id, allowLegacy).error();
     }
 
     /**
@@ -105,6 +127,10 @@ public final class MIRStructureValidator {
     }
 
     private static Optional<Element> getObject(HttpServletRequest request, MCRObjectID objectId) {
+        return getObjectCache(request).objects.computeIfAbsent(objectId, MIRStructureValidator::loadObject);
+    }
+
+    private static ObjectCache getObjectCache(HttpServletRequest request) {
         Object attribute = request.getAttribute(OBJECT_CACHE_ATTRIBUTE);
         ObjectCache cache;
         if (attribute instanceof ObjectCache objectCache) {
@@ -113,7 +139,7 @@ public final class MIRStructureValidator {
             cache = new ObjectCache();
             request.setAttribute(OBJECT_CACHE_ATTRIBUTE, cache);
         }
-        return cache.objects.computeIfAbsent(objectId, MIRStructureValidator::loadObject);
+        return cache;
     }
 
     private static Optional<Element> loadObject(MCRObjectID objectId) {
@@ -128,5 +154,6 @@ public final class MIRStructureValidator {
     private static final class ObjectCache {
 
         private final Map<MCRObjectID, Optional<Element>> objects = new HashMap<>();
+        private final Map<MCRObjectID, String> podcastAudioErrors = new HashMap<>();
     }
 }
