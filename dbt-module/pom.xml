@@ -10,6 +10,7 @@
   <artifactId>dbt-module</artifactId>
   <name>DBT: Application Module</name>
   <properties>
+    <frontend.projectBase>${basedir}/src/main/frontend</frontend.projectBase>
     <podcast.projectBase>${basedir}/src/main/podcast</podcast.projectBase>
     <podcast.targetBase>${project.build.directory}/podcast</podcast.targetBase>
   </properties>
@@ -198,6 +199,31 @@
             <configuration>
               <workingDirectory>${podcast.projectBase}</workingDirectory>
               <arguments>run build -- --outDir=${podcast.targetBase}/dist --emptyOutDir</arguments>
+            </configuration>
+          </execution>
+          <execution>
+            <id>frontend-deps</id>
+            <goals>
+              <goal>npm</goal>
+            </goals>
+            <phase>process-resources</phase>
+            <configuration>
+              <workingDirectory>${frontend.projectBase}</workingDirectory>
+              <arguments>ci</arguments>
+              <environmentVariables>
+                <NPM_CONFIG_CACHE>${project.build.directory}/npm-cache</NPM_CONFIG_CACHE>
+              </environmentVariables>
+            </configuration>
+          </execution>
+          <execution>
+            <id>frontend-build</id>
+            <goals>
+              <goal>npm</goal>
+            </goals>
+            <phase>process-resources</phase>
+            <configuration>
+              <workingDirectory>${frontend.projectBase}</workingDirectory>
+              <arguments>run build -- --outDir=${template.assetsdir}/frontend --emptyOutDir</arguments>
             </configuration>
           </execution>
         </executions>
