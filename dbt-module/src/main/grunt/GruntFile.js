@@ -1,7 +1,6 @@
 module.exports = function (grunt) {
     const fs = require("fs");
     const path = require("path");
-    const sassImpl = require('sass');
 
 	const getAbsoluteDir = function (dir) {
 		return path.isAbsolute(dir) ? dir : path.resolve(process.cwd(), dir);
@@ -10,10 +9,7 @@ module.exports = function (grunt) {
 	const globalConfig = {
 		resourceDirectory: getAbsoluteDir(grunt.option("resourceDirectory")),
 		targetDirectory: getAbsoluteDir(grunt.option("targetDirectory")),
-		assetsDirectory: getAbsoluteDir(grunt.option("assetsDirectory")),
-        mirAssetsDirectory: getAbsoluteDir(grunt.option("mirAssetsDirectory")),
-        sassLoadPath: [getAbsoluteDir(grunt.option("assetsDirectory") + path.sep + '..' + path.sep),
-            getAbsoluteDir(grunt.option("mirAssetsDirectory"))]
+		assetsDirectory: getAbsoluteDir(grunt.option("assetsDirectory"))
 	};
 
 	grunt.initConfig({
@@ -35,11 +31,6 @@ module.exports = function (grunt) {
 						cwd: "./node_modules/bootstrap-fileinput",
 						dest: "<%=globalConfig.assetsDirectory%>/bootstrap-fileinput",
 						src: ["./css/**", "./img/**", "./js/*min.js", "./themes/fas/*min.js"]
-					}, {
-						expand: true,
-						cwd: "./node_modules/@fortawesome/fontawesome-free",
-						dest: "<%=globalConfig.assetsDirectory%>/fontawesome-free",
-						src: ["./scss/**", "./webfonts/**"]
 					}, {
 						expand: true,
 						cwd: "./node_modules/summernote/dist",
@@ -76,56 +67,7 @@ module.exports = function (grunt) {
 					}]
 			}
 		},
-        sass: {
-            options: {
-                implementation: sassImpl,
-                sourceMap: true,
-                sourceMapIncludeSources: true,
-                outputStyle: 'expanded', // lesbar, wird gleich von cssnano minifiziert
-                verbose: true,
-                loadPaths: globalConfig.sassLoadPath
-            },
-            dist: {
-                files: [{
-                    expand: true,
-                    cwd: "<%=globalConfig.resourceDirectory%>/scss",
-                    src: ["*.scss"],
-                    dest: "<%=globalConfig.targetDirectory%>/dbt/css/",
-                    ext: ".css"
-                }]
-            }
-        },
-        postcss: {
-            options: {
-                syntax: require('postcss-scss'),
-                map: {
-                    inline: false
-                },
-                processors: [
-                    require('@csstools/postcss-sass')({
-                        sass: sassImpl,
-                        includePaths: globalConfig.sassLoadPath
-                    }),
-                    require('autoprefixer')(),
-                    require('postcss-normalize-whitespace')(),
-                    require('postcss-convert-values')(),
-
-                    require('postcss-combine-media-query')(),
-                    require('postcss-combine-duplicated-selectors')(),
-                    require('cssnano')({
-                        preset: 'advanced'
-                    })
-                ]
-            },
-            files: {
-                expand: true,
-                cwd: "<%=globalConfig.resourceDirectory%>/scss",
-                src: ["*.scss"],
-                dest: "<%=globalConfig.targetDirectory%>/dbt/css/",
-                ext: ".min.css"
-            }
-        },
-        imagemin: {
+		imagemin: {
 			build: {
 				options: {
 					optimizationLevel: 5
@@ -162,8 +104,6 @@ module.exports = function (grunt) {
 	grunt.loadNpmTasks("grunt-contrib-copy");
 	grunt.loadNpmTasks("grunt-contrib-imagemin");
 	grunt.loadNpmTasks("grunt-contrib-uglify");
-    grunt.loadNpmTasks('grunt-sass');
-    grunt.loadNpmTasks('@lodder/grunt-postcss');
 
-	grunt.registerTask("default", ["copy", "postcss", "imagemin", "uglify"]);
+	grunt.registerTask("default", ["copy", "imagemin", "uglify"]);
 };

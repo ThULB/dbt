@@ -38,32 +38,6 @@
       </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-dependency-plugin</artifactId>
-        <executions>
-          <execution>
-            <id>unpack-sass-assets</id>
-            <goals>
-              <goal>unpack</goal>
-            </goals>
-            <phase>generate-resources</phase>
-            <configuration>
-              <artifactItems>
-                <artifactItem>
-                  <groupId>org.mycore.mir</groupId>
-                  <artifactId>mir-layout</artifactId>
-                  <version>${mir.version}</version>
-                  <type>jar</type>
-                  <overWrite>false</overWrite>
-                  <outputDirectory>${mir-layout-assets}</outputDirectory>
-                  <includes>META-INF/resources/mir-layout/assets/bootstrap/**,META-INF/resources/mir-layout/scss/**</includes>
-                </artifactItem>
-              </artifactItems>
-            </configuration>
-          </execution>
-        </executions>
-      </plugin>
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-jar-plugin</artifactId>
         <configuration>
           <archive>
@@ -175,8 +149,7 @@
             <configuration>
               <workingDirectory>${grunt.projectBase}</workingDirectory>
               <arguments>--verbose --resourceDirectory=${basedir}/src/main/resources/META-INF/resources/
-                --mirAssetsDirectory=${template.mirassetsdir}
-                --targetDirectory=${template.targetdir} --cssDirectory=${template.cssdir}
+                --targetDirectory=${template.targetdir}
                 --assetsDirectory=${template.assetsdir}</arguments>
             </configuration>
           </execution>
@@ -244,26 +217,6 @@
                 <resource>
                   <filtering>true</filtering>
                   <directory>${basedir}/src/main/grunt</directory>
-                </resource>
-              </resources>
-            </configuration>
-          </execution>
-          <execution>
-            <id>rcclient-resources</id>
-            <goals>
-              <goal>copy-resources</goal>
-            </goals>
-            <phase>generate-resources</phase>
-            <configuration>
-              <outputDirectory>${rcclient.projectBase}</outputDirectory>
-              <resources>
-                <resource>
-                  <filtering>true</filtering>
-                  <directory>${basedir}/src/main/rcclient</directory>
-                  <includes>
-                    <include>GruntFile.js</include>
-                    <include>package.json</include>
-                  </includes>
                 </resource>
               </resources>
             </configuration>

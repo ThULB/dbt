@@ -35,7 +35,8 @@ public class DBTViewerConfigurationStrategy extends MCRViewerDefaultConfiguratio
 
         if (!MCRXMLFunctions.isMobileDevice(request.getHeader("User-Agent"))) {
             // Default Stylesheet
-            viewerConfiguration.addCSS(baseURL + "rsc/sass/scss/layout.min.css");
+            viewerConfiguration.addCSS(baseURL + "assets/font-awesome/css/all.min.css");
+            viewerConfiguration.addCSS(baseURL + "rsc/sass/scss/layout.css");
 
             if (request.getParameter("embedded") != null) {
                 viewerConfiguration.setProperty("permalink.updateHistory", false);

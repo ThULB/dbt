@@ -1,21 +1,13 @@
 @import "./dbt/_variables";
 
-/*
- * FontAwesome
- */
-$fa-font-path: "../../../dbt/assets/fontawesome-free/webfonts";
+// FontAwesome comes from MIR (assets/font-awesome/css/all.min.css), linked in dbt-layout.xsl
 
-@import "../dbt/assets/fontawesome-free/scss/fontawesome.scss";
 // use css import as fallback
 @import "../../../dbt/assets/video.js/video-js.css";
 
 @import "../mir-layout/assets/bootstrap/bootstrap";
 
 @import "./dbt/_variables_derived";
-
-@import "../dbt/assets/fontawesome-free/scss/brands.scss";
-@import "../dbt/assets/fontawesome-free/scss/solid.scss";
-@import "../dbt/assets/fontawesome-free/scss/regular.scss";
 
 // MIR Layout imports
 @import "../mir-layout/scss/common/base";
