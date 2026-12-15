@@ -16,8 +16,10 @@
 
   <xsl:template match="/slot">
     <xsl:param name="isUserGuest" select="document('userobjectrights:isCurrentUserGuestUser:')/boolean/text()='true'"/>
+    <head>
+      <link rel="stylesheet" href="{$WebApplicationBaseURL}dbt/assets/media/player.min.css" />
+    </head>
     <xsl:apply-templates mode="slotHead" select="." />
-    <link rel="stylesheet" href="{$WebApplicationBaseURL}dbt/assets/media/player.min.css" />
     <div class="slot-body mt-3">
       <xsl:choose>
         <xsl:when test="$isUserGuest and not($readPermission)">

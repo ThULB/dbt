@@ -48,6 +48,8 @@ for (const bundle of bundles) {
   await build({
     build: {
       outDir: `${assetsDir}/${bundle.dir}`,
+      // license texts of all bundled packages, next to the bundle
+      license: { fileName: `${bundle.name}.min.js.LICENSE.md` },
       lib: {
         entry: bundle.entry,
         name: bundle.global,
