@@ -1,12 +1,39 @@
-// Builds each DBT bundle as a classic script (IIFE), so pages can load it with a plain <script> tag.
-// Vite can build only one IIFE bundle per run, so this script runs Vite once per bundle.
+// DBT frontend build (DBT-431).
 //
-// Usage: node scripts/build.mjs [--outDir=<dbt/assets folder>]   (default: ./dist)
+// 1. Player bundles: each one is built as a classic script (IIFE), so pages can load it with a plain
+//    <script> tag. Vite can build only one IIFE bundle per run, so Vite runs once per bundle.
+// 2. DBT's own scripts (src/main/resources/META-INF/resources/**/*.js): only minified, see minify-scripts.mjs.
+// 3. Third-party libraries: copied from node_modules to dbt/assets, see copy-libraries.mjs.
+// 4. DBT's images (dbt/images): optimized copies in target, see optimize-images.mjs.
+//
+// Usage: node scripts/build.mjs [--targetDir=<META-INF/resources in target>] [--resourcesDir=<META-INF/resources in src>]
+//          [--projectName=<artifactId>] [--projectVersion=<version>] [--projectUrl=<url>]
+//   defaults: --targetDir=./dist  --resourcesDir=../resources/META-INF/resources  --projectName=dbt-module
+//   The project values come from Maven and are used for the license comment in the minified scripts.
 
 import { build } from 'vite'
+import { copyLibraries } from './copy-libraries.mjs'
+import { minifyScripts } from './minify-scripts.mjs'
+import { optimizeImages } from './optimize-images.mjs'
 
-const outDirArg = process.argv.slice(2).find((arg) => arg.startsWith('--outDir='))
-const outDir = outDirArg ? outDirArg.substring('--outDir='.length) : 'dist'
+const arg = (name, fallback) => {
+  const found = process.argv.slice(2).find((a) => a.startsWith(`--${name}=`))
+  return found ? found.substring(name.length + 3) : fallback
+}
+
+const targetDir = arg('targetDir', 'dist')
+const resourcesDir = arg('resourcesDir', '../resources/META-INF/resources')
+const assetsDir = `${targetDir}/dbt/assets`
+
+// license comment for DBT's own minified scripts, same text as Grunt's uglify banner
+const banner = [
+  '/*!',
+  ` * ${arg('projectName', 'dbt-module')} v${arg('projectVersion', 'dev')}`,
+  ` * Homepage: ${arg('projectUrl', 'https://www.db-thueringen.de')}`,
+  ` * Copyright 2013-${new Date().getFullYear()} René Adler (eagle) and others`,
+  ' * Licensed under GPL-3.0',
+  '*/',
+].join('\n')
 
 // name: output file name without ".min.js" / ".min.css"
 // dir: folder below dbt/assets
@@ -20,7 +47,7 @@ const bundles = [
 for (const bundle of bundles) {
   await build({
     build: {
-      outDir: `${outDir}/${bundle.dir}`,
+      outDir: `${assetsDir}/${bundle.dir}`,
       lib: {
         entry: bundle.entry,
         name: bundle.global,
@@ -31,3 +58,7 @@ for (const bundle of bundles) {
     },
   })
 }
+
+await minifyScripts(resourcesDir, targetDir, banner)
+await copyLibraries(assetsDir)
+await optimizeImages(resourcesDir, targetDir)

@@ -30,7 +30,6 @@
   </scm>
   <properties>
     <cargo.version>1.10.15</cargo.version>
-    <grunt.projectBase>${project.build.directory}/grunt</grunt.projectBase>
     <java.target.version>25</java.target.version>
     <lesscss.compress>true</lesscss.compress>
     <maven.compiler.failOnWarning>true</maven.compiler.failOnWarning>
@@ -39,7 +38,6 @@
     <node.version>v24.23.0</node.version>
     <npm.version>10.9.2</npm.version>
     <solr-runner.solrVersionString>9.10.1</solr-runner.solrVersionString>
-    <template.assetsdir>${template.targetdir}/dbt/assets</template.assetsdir>
     <template.targetdir>${project.build.directory}/classes/META-INF/resources</template.targetdir>
     <tomcat.version>10.1.31</tomcat.version>
   </properties>
