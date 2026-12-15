@@ -1,3 +1,7 @@
+// CSS order matters: video.js first, then DBT's player styles override it
+import "video.js/dist/video-js.min.css";
+import "../scss/embed.scss";
+
 // @ts-ignore
 import videojs from "video.js";
 

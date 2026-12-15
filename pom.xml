@@ -35,7 +35,6 @@
     <lesscss.compress>true</lesscss.compress>
     <maven.compiler.failOnWarning>true</maven.compiler.failOnWarning>
     <maven.compiler.release>${java.target.version}</maven.compiler.release>
-    <media.projectBase>${project.build.directory}/media</media.projectBase>
     <mir.version>2026.06.1-SNAPSHOT</mir.version>
     <node.version>v24.23.0</node.version>
     <npm.version>10.9.2</npm.version>

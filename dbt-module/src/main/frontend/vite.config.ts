@@ -1,17 +1,15 @@
 import { defineConfig } from 'vite'
 
-// Shared Vite build for DBT's frontend files (DBT-431).
-// Maven passes --outDir (see frontend-build in dbt-module/pom.xml);
-// without it, a local "npm run build" writes to ./dist.
+// Shared Vite settings for DBT's frontend files (DBT-431).
+// The bundles themselves (entry, output name) are defined in scripts/build.mjs.
 export default defineConfig({
+  // The bundles are loaded directly by the browser, not by another bundler.
+  define: {
+    'process.env.NODE_ENV': JSON.stringify('production'),
+  },
   build: {
-    lib: {
-      // Placeholder entry until the player bundles move here.
-      entry: 'src/check.ts',
-      name: 'DBTFrontendCheck',
-      // Plain <script> tags load DBT's files, so build classic scripts, not ES modules.
-      formats: ['iife'],
-      fileName: () => 'check.js',
-    },
+    sourcemap: true,
+    // Never empty the output folder: Grunt writes to dbt/assets too.
+    emptyOutDir: false,
   },
 })

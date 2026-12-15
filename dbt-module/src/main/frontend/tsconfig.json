@@ -4,8 +4,10 @@
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
     "module": "ESNext",
     "moduleResolution": "bundler",
+    "types": ["vite/client"],
     "isolatedModules": true,
-    "strict": true,
+    // the player code (from webpack, 2020) was written without strict checks
+    "strict": false,
     "skipLibCheck": true,
     "noEmit": true
   },

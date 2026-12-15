@@ -155,28 +155,6 @@
             </configuration>
           </execution>
           <execution>
-            <id>media-deps</id>
-            <goals>
-              <goal>npm</goal>
-            </goals>
-            <phase>process-resources</phase>
-            <configuration>
-              <workingDirectory>${media.projectBase}</workingDirectory>
-              <arguments>install</arguments>
-            </configuration>
-          </execution>
-          <execution>
-            <id>media-build</id>
-            <goals>
-              <goal>npm</goal>
-            </goals>
-            <phase>process-resources</phase>
-            <configuration>
-              <workingDirectory>${media.projectBase}</workingDirectory>
-              <arguments>run build</arguments>
-            </configuration>
-          </execution>
-          <execution>
             <id>podcast-deps</id>
             <goals>
               <goal>npm</goal>
@@ -223,7 +201,7 @@
             <phase>process-resources</phase>
             <configuration>
               <workingDirectory>${frontend.projectBase}</workingDirectory>
-              <arguments>run build -- --outDir=${template.assetsdir}/frontend --emptyOutDir</arguments>
+              <arguments>run build -- --outDir=${template.assetsdir}</arguments>
             </configuration>
           </execution>
         </executions>
@@ -243,27 +221,6 @@
                 <resource>
                   <filtering>true</filtering>
                   <directory>${basedir}/src/main/grunt</directory>
-                </resource>
-              </resources>
-            </configuration>
-          </execution>
-          <execution>
-            <id>media-resources</id>
-            <goals>
-              <goal>copy-resources</goal>
-            </goals>
-            <phase>generate-resources</phase>
-            <configuration>
-              <outputDirectory>${media.projectBase}</outputDirectory>
-              <resources>
-                <resource>
-                  <filtering>true</filtering>
-                  <directory>${basedir}/src/main/media</directory>
-                  <includes>
-                    <include>package.json</include>
-                    <include>tsconfig.json</include>
-                    <include>webpack.config.js</include>
-                  </includes>
                 </resource>
               </resources>
             </configuration>
