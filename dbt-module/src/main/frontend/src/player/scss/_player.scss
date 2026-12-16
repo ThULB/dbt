@@ -2,8 +2,8 @@
 // imports
 // ---------------------------------------------------
 
-@import "../../resources/META-INF/resources/scss/dbt/_variables";
-@import "../../resources/META-INF/resources/scss/dbt/_video-js";
+@import "../../../../resources/META-INF/resources/scss/dbt/_variables";
+@import "../../../../resources/META-INF/resources/scss/dbt/_video-js";
 
 // ---------------------------------------------------
 // variables
@@ -105,7 +105,7 @@ $brand-styles: (
   }
 
   &::after {
-    background-image: url("../../resources/META-INF/resources/dbt/images/dbt-logo.svg");
+    background-image: url("../../../../resources/META-INF/resources/dbt/images/dbt-logo.svg");
     background-repeat: no-repeat;
     background-position: 50% 50%;
     background-size: contain;

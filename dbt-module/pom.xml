@@ -10,6 +10,7 @@
   <artifactId>dbt-module</artifactId>
   <name>DBT: Application Module</name>
   <properties>
+    <frontend.projectBase>${basedir}/src/main/frontend</frontend.projectBase>
     <podcast.projectBase>${basedir}/src/main/podcast</podcast.projectBase>
     <podcast.targetBase>${project.build.directory}/podcast</podcast.targetBase>
   </properties>
@@ -32,32 +33,6 @@
               <showDeprecation>true</showDeprecation>
               <showWarnings>true</showWarnings>
               <failOnWarning>false</failOnWarning>
-            </configuration>
-          </execution>
-        </executions>
-      </plugin>
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-dependency-plugin</artifactId>
-        <executions>
-          <execution>
-            <id>unpack-sass-assets</id>
-            <goals>
-              <goal>unpack</goal>
-            </goals>
-            <phase>generate-resources</phase>
-            <configuration>
-              <artifactItems>
-                <artifactItem>
-                  <groupId>org.mycore.mir</groupId>
-                  <artifactId>mir-layout</artifactId>
-                  <version>${mir.version}</version>
-                  <type>jar</type>
-                  <overWrite>false</overWrite>
-                  <outputDirectory>${mir-layout-assets}</outputDirectory>
-                  <includes>META-INF/resources/mir-layout/assets/bootstrap/**,META-INF/resources/mir-layout/scss/**</includes>
-                </artifactItem>
-              </artifactItems>
             </configuration>
           </execution>
         </executions>
@@ -156,60 +131,14 @@
             </goals>
           </execution>
           <execution>
-            <id>webapp-deps</id>
+            <!-- one npm workspace (package.json in dbt-module) for frontend and podcast -->
+            <id>npm-deps</id>
             <goals>
               <goal>npm</goal>
             </goals>
             <phase>process-resources</phase>
             <configuration>
-              <workingDirectory>${grunt.projectBase}</workingDirectory>
-              <arguments>install</arguments>
-            </configuration>
-          </execution>
-          <execution>
-            <id>webapp-build</id>
-            <goals>
-              <goal>grunt</goal>
-            </goals>
-            <phase>process-resources</phase>
-            <configuration>
-              <workingDirectory>${grunt.projectBase}</workingDirectory>
-              <arguments>--verbose --resourceDirectory=${basedir}/src/main/resources/META-INF/resources/
-                --mirAssetsDirectory=${template.mirassetsdir}
-                --targetDirectory=${template.targetdir} --cssDirectory=${template.cssdir}
-                --assetsDirectory=${template.assetsdir}</arguments>
-            </configuration>
-          </execution>
-          <execution>
-            <id>media-deps</id>
-            <goals>
-              <goal>npm</goal>
-            </goals>
-            <phase>process-resources</phase>
-            <configuration>
-              <workingDirectory>${media.projectBase}</workingDirectory>
-              <arguments>install</arguments>
-            </configuration>
-          </execution>
-          <execution>
-            <id>media-build</id>
-            <goals>
-              <goal>npm</goal>
-            </goals>
-            <phase>process-resources</phase>
-            <configuration>
-              <workingDirectory>${media.projectBase}</workingDirectory>
-              <arguments>run build</arguments>
-            </configuration>
-          </execution>
-          <execution>
-            <id>podcast-deps</id>
-            <goals>
-              <goal>npm</goal>
-            </goals>
-            <phase>process-resources</phase>
-            <configuration>
-              <workingDirectory>${podcast.projectBase}</workingDirectory>
+              <workingDirectory>${basedir}</workingDirectory>
               <arguments>ci</arguments>
               <environmentVariables>
                 <NPM_CONFIG_CACHE>${project.build.directory}/npm-cache</NPM_CONFIG_CACHE>
@@ -227,68 +156,25 @@
               <arguments>run build -- --outDir=${podcast.targetBase}/dist --emptyOutDir</arguments>
             </configuration>
           </execution>
+          <execution>
+            <id>frontend-build</id>
+            <goals>
+              <goal>npm</goal>
+            </goals>
+            <phase>process-resources</phase>
+            <configuration>
+              <workingDirectory>${frontend.projectBase}</workingDirectory>
+              <arguments>run build -- --targetDir=${template.targetdir}
+                --resourcesDir=${basedir}/src/main/resources/META-INF/resources
+                --projectName=${project.artifactId} --projectVersion=${project.version}
+                --projectUrl=${project.url}</arguments>
+            </configuration>
+          </execution>
         </executions>
       </plugin>
       <plugin>
         <artifactId>maven-resources-plugin</artifactId>
         <executions>
-          <execution>
-            <id>create-resources</id>
-            <goals>
-              <goal>copy-resources</goal>
-            </goals>
-            <phase>generate-resources</phase>
-            <configuration>
-              <outputDirectory>${grunt.projectBase}</outputDirectory>
-              <resources>
-                <resource>
-                  <filtering>true</filtering>
-                  <directory>${basedir}/src/main/grunt</directory>
-                </resource>
-              </resources>
-            </configuration>
-          </execution>
-          <execution>
-            <id>rcclient-resources</id>
-            <goals>
-              <goal>copy-resources</goal>
-            </goals>
-            <phase>generate-resources</phase>
-            <configuration>
-              <outputDirectory>${rcclient.projectBase}</outputDirectory>
-              <resources>
-                <resource>
-                  <filtering>true</filtering>
-                  <directory>${basedir}/src/main/rcclient</directory>
-                  <includes>
-                    <include>GruntFile.js</include>
-                    <include>package.json</include>
-                  </includes>
-                </resource>
-              </resources>
-            </configuration>
-          </execution>
-          <execution>
-            <id>media-resources</id>
-            <goals>
-              <goal>copy-resources</goal>
-            </goals>
-            <phase>generate-resources</phase>
-            <configuration>
-              <outputDirectory>${media.projectBase}</outputDirectory>
-              <resources>
-                <resource>
-                  <filtering>true</filtering>
-                  <directory>${basedir}/src/main/media</directory>
-                  <includes>
-                    <include>package.json</include>
-                    <include>tsconfig.json</include>
-                    <include>webpack.config.js</include>
-                  </includes>
-                </resource>
-              </resources>
-            </configuration>
-          </execution>
           <execution>
             <id>podcast-web-resources</id>
             <goals>

@@ -125,6 +125,7 @@
   <xsl:template name="addPlayerScripts">
     <xsl:param name="generatedNodes" />
     <xsl:if test="$generatedNodes//div[contains(@class, 'mir-player')]">
+      <link rel="stylesheet" href="{$WebApplicationBaseURL}dbt/assets/media/player-small.min.css" />
       <script src="{$WebApplicationBaseURL}dbt/assets/video.js/video.min.js"></script>
       <link rel="stylesheet" href="{$WebApplicationBaseURL}dbt/assets/videojs-share/videojs-share.css" />
       <script src="{$WebApplicationBaseURL}dbt/assets/videojs-share/videojs-share.min.js"></script>

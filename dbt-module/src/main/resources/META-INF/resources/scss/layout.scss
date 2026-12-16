@@ -1,21 +1,11 @@
 @import "./dbt/_variables";
 
-/*
- * FontAwesome
- */
-$fa-font-path: "../../../dbt/assets/fontawesome-free/webfonts";
-
-@import "../dbt/assets/fontawesome-free/scss/fontawesome.scss";
-// use css import as fallback
-@import "../../../dbt/assets/video.js/video-js.css";
+// FontAwesome comes from MIR (assets/font-awesome/css/all.min.css), linked in dbt-layout.xsl
+// video.js styles come from the player bundles (dbt/assets/media/*.min.css), linked on the player pages
 
 @import "../mir-layout/assets/bootstrap/bootstrap";
 
 @import "./dbt/_variables_derived";
-
-@import "../dbt/assets/fontawesome-free/scss/brands.scss";
-@import "../dbt/assets/fontawesome-free/scss/solid.scss";
-@import "../dbt/assets/fontawesome-free/scss/regular.scss";
 
 // MIR Layout imports
 @import "../mir-layout/scss/common/base";
@@ -55,7 +45,6 @@ $fa-font-path: "../../../dbt/assets/fontawesome-free/webfonts";
 //@import "./dbt/_metadata";
 //@import "./dbt/_browse";
 @import "./dbt/_rc";
-@import "./dbt/_video-js";
 @import "./dbt/mir2fix/base";
 @import "./dbt/mir2fix/badges";
 @import "./dbt/mir2fix/metadata";

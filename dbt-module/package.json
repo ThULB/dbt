@@ -1,0 +1,8 @@
+{
+  "name": "dbt-module-frontend",
+  "private": true,
+  "workspaces": [
+    "src/main/frontend",
+    "src/main/podcast"
+  ]
+}
