@@ -21,8 +21,10 @@ $(document).ready(function () {
   changeButtonState(true);
 
   var fi = $("#file").fileinput({
-    theme: "fas",
+    theme: "fa6",
     showUpload: false,
+    // no upload button per file: "Hochladen" uploads the file together with the form fields
+    fileActionSettings: { showUpload: false },
     showAjaxErrorDetails: false,
     hideThumbnailContent: true,
     uploadUrl: servletsBaseURL + "/servlets/RCUploadServlet"

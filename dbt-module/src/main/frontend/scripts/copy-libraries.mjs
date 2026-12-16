@@ -18,7 +18,7 @@ const libraries = [
   },
   {
     from: 'bootstrap-fileinput', to: 'bootstrap-fileinput',
-    files: ['css/**', 'img/**', 'js/*min.js', 'themes/fas/*min.js'],
+    files: ['css/**', 'img/**', 'js/*min.js', 'themes/fa6/*min.js'],
   },
   { from: 'summernote/dist', to: 'summernote', files: ['font/**', 'lang/**'] },
   { from: 'summernote', to: 'summernote', flatten: true, files: ['dist/*.min.*', 'dist/*.css'] },
