@@ -131,13 +131,14 @@
             </goals>
           </execution>
           <execution>
-            <id>podcast-deps</id>
+            <!-- one npm workspace (package.json in dbt-module) for frontend and podcast -->
+            <id>npm-deps</id>
             <goals>
               <goal>npm</goal>
             </goals>
             <phase>process-resources</phase>
             <configuration>
-              <workingDirectory>${podcast.projectBase}</workingDirectory>
+              <workingDirectory>${basedir}</workingDirectory>
               <arguments>ci</arguments>
               <environmentVariables>
                 <NPM_CONFIG_CACHE>${project.build.directory}/npm-cache</NPM_CONFIG_CACHE>
@@ -153,20 +154,6 @@
             <configuration>
               <workingDirectory>${podcast.projectBase}</workingDirectory>
               <arguments>run build -- --outDir=${podcast.targetBase}/dist --emptyOutDir</arguments>
-            </configuration>
-          </execution>
-          <execution>
-            <id>frontend-deps</id>
-            <goals>
-              <goal>npm</goal>
-            </goals>
-            <phase>process-resources</phase>
-            <configuration>
-              <workingDirectory>${frontend.projectBase}</workingDirectory>
-              <arguments>ci</arguments>
-              <environmentVariables>
-                <NPM_CONFIG_CACHE>${project.build.directory}/npm-cache</NPM_CONFIG_CACHE>
-              </environmentVariables>
             </configuration>
           </execution>
           <execution>
